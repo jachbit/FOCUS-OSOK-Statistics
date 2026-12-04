@@ -4,3 +4,4 @@
 # "News OSOK times" = the names in osok_times.txt that contain the word News (8:30 News ...).
 # Add each release as it happens; a wrong date puts trades under the wrong release.
 2026-11-13 PPI
+2026-12-04 NFP

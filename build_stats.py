@@ -400,8 +400,25 @@ PAGE = r"""<!doctype html>
                              .frow .lab { width:100%; } }
   /* PDF (print): ink-saving - white page, no accent fills; LIGHT_GREY bands + accent left bar / underline */
   @media print {
-    @page { size: letter landscape; margin: 12mm; }
-    body { background:#fff !important; color:#000 !important; font-size:10px; padding:0; }
+    /* _TEMPLATES\jachbit_pdf_base_template.py standard on EVERY page (CSS page margin boxes): header = title | Jachbit 2026 |
+       built + thin grey rule; 3-line footer = label + Page N of M, Bible verses, copyright; Helvetica; 48 pt side margins */
+    @page {
+      size: letter landscape; margin: 14mm 17mm 26mm 17mm;
+      @top-left { content: "F.O.C.U.S.\00A9  OSOK Stats"; font: bold 9pt Helvetica, Arial, sans-serif; color: #002b5c;
+                  vertical-align: bottom; padding-bottom: 3pt; border-bottom: 0.5pt solid #d1d1d1; }
+      @top-center { content: ""; border-bottom: 0.5pt solid #d1d1d1; }
+      @top-right { content: "Jachbit 2026  |  __BUILT__"; font: 8pt Helvetica, Arial, sans-serif; color: #444;
+                   vertical-align: bottom; padding-bottom: 3pt; border-bottom: 0.5pt solid #d1d1d1; }
+      @bottom-left { content: ""; border-top: 0.4pt solid #d1d1d1; }
+      @bottom-center { content: "F.O.C.U.S.\00A9   |   Jachbit 2026   |   OSOK Stats\A John 3:16   |   1 John 3:16   |   Matt 6:33   |   Jer 33:3   |   Prov 3:5-6   |   Prov 27:17\A \00A9  2026 Jachbit. All rights reserved. May not be copied or shared without express written consent of the publisher.  linktr.ee/jachbit";
+                       white-space: pre; text-align: center; vertical-align: top; padding-top: 4pt; font: 6.5pt/1.6 Helvetica, Arial, sans-serif;
+                       color: #000; border-top: 0.4pt solid #d1d1d1; width: 70%; }
+      @bottom-right { content: "Page " counter(page) " of " counter(pages); font: bold 6.5pt Helvetica, Arial, sans-serif; color: #002b5c;
+                      vertical-align: top; padding-top: 4pt; border-top: 0.4pt solid #d1d1d1; }
+    }
+    body, body * { font-family: Helvetica, Arial, sans-serif !important; }
+    footer { display:none !important; }   /* the footer is in the page margins on every page */
+    body { background:#fff !important; color:#000 !important; font-size:8.5pt; padding:0; }
     .site-header { background:#fff !important; border-bottom:1px solid #999; position:static; padding:0 0 6px; }
     .site-header h1, .header-meta { color:#002b5c !important; } .logo { color:#002b5c !important; }
     .filters, .mandate, .noprint { display:none !important; }
@@ -415,7 +432,7 @@ PAGE = r"""<!doctype html>
     .chart { background:#fff !important; border:1px solid #bbb; } .chart .axis { fill:#000 !important; } .chart .curve { stroke:#002b5c !important; }
     th { background:#f0f0f0 !important; color:#002b5c !important; } td { color:#000; border-bottom:1px solid #ddd; }
     tbody tr:nth-child(even) { background:#fafafa !important; }
-    .scroll { overflow:visible; border:none; } table { font-size:9px; } tr { page-break-inside:avoid; }
+    .scroll { overflow:visible; border:none; } table { font-size:7.5pt; } tr { page-break-inside:avoid; }
     .tag { border:1px solid #888; background:#fff !important; color:#000 !important; }
     .empty { background:#fff !important; color:#000 !important; border:1px dashed #999 !important; padding:8px; }
     li { color:#000; }
