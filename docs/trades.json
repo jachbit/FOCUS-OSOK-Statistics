@@ -26,7 +26,9 @@
   "pts": 1.0,
   "usd": 20.0,
   "secs": 91.5,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "16:51:38.229"
  },
  {
   "date": "2025-08-06",
@@ -55,7 +57,9 @@
   "pts": -10.25,
   "usd": -205.0,
   "secs": 104.3,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "16:54:11.242"
  },
  {
   "date": "2025-08-06",
@@ -84,7 +88,9 @@
   "pts": 0.75,
   "usd": 15.0,
   "secs": 37.4,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "18:02:18.984"
  },
  {
   "date": "2025-08-06",
@@ -113,7 +119,9 @@
   "pts": -5.0,
   "usd": -100.0,
   "secs": 382.1,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "18:06:01.538"
  },
  {
   "date": "2025-08-06",
@@ -142,7 +150,9 @@
   "pts": 2.75,
   "usd": 55.0,
   "secs": 50.7,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "18:14:13.873"
  },
  {
   "date": "2025-08-06",
@@ -171,7 +181,9 @@
   "pts": 1.75,
   "usd": 35.0,
   "secs": 312.2,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "18:16:12.956"
  },
  {
   "date": "2025-08-06",
@@ -200,7 +212,9 @@
   "pts": 1.25,
   "usd": 25.0,
   "secs": 52.9,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "18:27:28.802"
  },
  {
   "date": "2025-08-06",
@@ -229,7 +243,9 @@
   "pts": 1.0,
   "usd": 2.0,
   "secs": 13.0,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "18:31:34.274"
  },
  {
   "date": "2025-08-06",
@@ -258,7 +274,9 @@
   "pts": 1.0,
   "usd": 2.0,
   "secs": 19.9,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "18:37:07.517"
  },
  {
   "date": "2025-08-06",
@@ -287,7 +305,9 @@
   "pts": 1.0,
   "usd": 2.0,
   "secs": 13.5,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "18:40:18.840"
  },
  {
   "date": "2025-08-06",
@@ -316,7 +336,9 @@
   "pts": 1.0,
   "usd": 4.0,
   "secs": 410.1,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "18:44:45.718"
  },
  {
   "date": "2025-08-06",
@@ -345,7 +367,9 @@
   "pts": -10.25,
   "usd": -41.0,
   "secs": 719.6,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "19:20:14.888"
  },
  {
   "date": "2025-08-06",
@@ -374,7 +398,9 @@
   "pts": 1.25,
   "usd": 2.5,
   "secs": 34.6,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "22:28:55.402"
  },
  {
   "date": "2025-08-06",
@@ -403,7 +429,9 @@
   "pts": 1.5,
   "usd": 3.0,
   "secs": 124.9,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "22:58:41.299"
  },
  {
   "date": "2025-08-06",
@@ -432,7 +460,9 @@
   "pts": 1.0,
   "usd": 2.0,
   "secs": 15.6,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "23:02:51.208"
  },
  {
   "date": "2025-08-06",
@@ -461,7 +491,9 @@
   "pts": 1.0,
   "usd": 2.0,
   "secs": 41.3,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "23:06:03.456"
  },
  {
   "date": "2025-08-06",
@@ -490,7 +522,9 @@
   "pts": 1.0,
   "usd": 2.0,
   "secs": 6.6,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "23:35:09.950"
  },
  {
   "date": "2025-08-06",
@@ -519,7 +553,9 @@
   "pts": 1.0,
   "usd": 2.0,
   "secs": 0.1,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "23:56:17.195"
  },
  {
   "date": "2025-08-07",
@@ -548,7 +584,9 @@
   "pts": 1.0,
   "usd": 2.0,
   "secs": 3.2,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "00:02:01.471"
  },
  {
   "date": "2025-08-07",
@@ -577,7 +615,9 @@
   "pts": 1.0,
   "usd": 20.0,
   "secs": 5.3,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "00:05:18.273"
  },
  {
   "date": "2025-08-07",
@@ -606,7 +646,9 @@
   "pts": 1.12,
   "usd": 45.0,
   "secs": 0.2,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "00:10:17.813"
  },
  {
   "date": "2025-08-07",
@@ -635,7 +677,9 @@
   "pts": 5.75,
   "usd": 230.0,
   "secs": 0.1,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "05:30:01.482"
  },
  {
   "date": "2025-08-08",
@@ -664,7 +708,9 @@
   "pts": 5.0,
   "usd": 50.0,
   "secs": 16.4,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "05:30:00.154"
  },
  {
   "date": "2025-08-08",
@@ -693,7 +739,9 @@
   "pts": 5.1,
   "usd": 51.0,
   "secs": 4.3,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:29:59.730"
  },
  {
   "date": "2025-08-08",
@@ -722,7 +770,9 @@
   "pts": -11.75,
   "usd": -117.5,
   "secs": 56.3,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "12:41:41.677"
  },
  {
   "date": "2025-08-08",
@@ -751,7 +801,9 @@
   "pts": -5.3,
   "usd": -53.0,
   "secs": 3.0,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "12:50:00.286"
  },
  {
   "date": "2025-08-08",
@@ -780,7 +832,9 @@
   "pts": 2.0,
   "usd": 4.0,
   "secs": 34.2,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "13:13:12.899"
  },
  {
   "date": "2025-08-08",
@@ -809,7 +863,9 @@
   "pts": -1.0,
   "usd": -2.0,
   "secs": 17.2,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "13:31:08.356"
  },
  {
   "date": "2025-08-10",
@@ -838,7 +894,9 @@
   "pts": 2.05,
   "usd": 20.5,
   "secs": 2429.6,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "15:16:23.612"
  },
  {
   "date": "2025-08-10",
@@ -867,7 +925,9 @@
   "pts": 0.25,
   "usd": 0.5,
   "secs": 30.4,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "16:55:37.380"
  },
  {
   "date": "2025-08-10",
@@ -896,7 +956,9 @@
   "pts": 2.0,
   "usd": 4.0,
   "secs": 13.9,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "17:07:31.360"
  },
  {
   "date": "2025-08-10",
@@ -925,7 +987,9 @@
   "pts": 2.0,
   "usd": 4.0,
   "secs": 4.3,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "17:14:11.230"
  },
  {
   "date": "2025-08-10",
@@ -954,7 +1018,9 @@
   "pts": -2.5,
   "usd": -5.0,
   "secs": 2.3,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "17:23:07.150"
  },
  {
   "date": "2025-08-10",
@@ -983,7 +1049,9 @@
   "pts": -2.5,
   "usd": -5.0,
   "secs": 48.0,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "17:30:04.652"
  },
  {
   "date": "2025-08-10",
@@ -1012,7 +1080,9 @@
   "pts": 1.0,
   "usd": 2.0,
   "secs": 3.1,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "17:45:24.354"
  },
  {
   "date": "2025-08-10",
@@ -1041,7 +1111,9 @@
   "pts": -1.75,
   "usd": -3.5,
   "secs": 27.0,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "18:03:46.294"
  },
  {
   "date": "2025-08-10",
@@ -1070,7 +1142,9 @@
   "pts": -1.0,
   "usd": -2.0,
   "secs": 7.9,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "18:07:48.326"
  },
  {
   "date": "2025-08-10",
@@ -1099,7 +1173,9 @@
   "pts": 1.0,
   "usd": 2.0,
   "secs": 0.1,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "18:13:46.631"
  },
  {
   "date": "2025-08-10",
@@ -1128,7 +1204,9 @@
   "pts": -1.0,
   "usd": -2.0,
   "secs": 4.4,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "18:20:58.206"
  },
  {
   "date": "2025-08-10",
@@ -1157,7 +1235,9 @@
   "pts": 1.0,
   "usd": 2.0,
   "secs": 10.8,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "22:42:12.181"
  },
  {
   "date": "2025-08-10",
@@ -1186,7 +1266,9 @@
   "pts": 1.0,
   "usd": 2.0,
   "secs": 2.1,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "22:52:04.296"
  },
  {
   "date": "2025-08-10",
@@ -1215,7 +1297,9 @@
   "pts": 1.0,
   "usd": 2.0,
   "secs": 0.9,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "22:57:32.122"
  },
  {
   "date": "2025-08-10",
@@ -1244,7 +1328,9 @@
   "pts": -1.5,
   "usd": -3.0,
   "secs": 20.9,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "23:27:09.072"
  },
  {
   "date": "2025-08-10",
@@ -1273,7 +1359,9 @@
   "pts": 1.0,
   "usd": 2.0,
   "secs": 16.2,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "23:30:04.096"
  },
  {
   "date": "2025-08-10",
@@ -1302,7 +1390,9 @@
   "pts": -2.5,
   "usd": -5.0,
   "secs": 83.3,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "23:38:44.555"
  },
  {
   "date": "2025-08-11",
@@ -1331,7 +1421,9 @@
   "pts": -1.25,
   "usd": -2.5,
   "secs": 27.6,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "00:09:32.503"
  },
  {
   "date": "2025-08-11",
@@ -1360,7 +1452,9 @@
   "pts": 3.0,
   "usd": 6.0,
   "secs": 46.9,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "00:14:18.072"
  },
  {
   "date": "2025-08-11",
@@ -1389,7 +1483,9 @@
   "pts": -1.0,
   "usd": -2.0,
   "secs": 37.5,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "00:19:59.454"
  },
  {
   "date": "2025-08-11",
@@ -1418,7 +1514,9 @@
   "pts": -2.0,
   "usd": -4.0,
   "secs": 4.9,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "00:30:55.716"
  },
  {
   "date": "2025-08-11",
@@ -1447,7 +1545,9 @@
   "pts": -1.0,
   "usd": -2.0,
   "secs": 14.1,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "00:37:42.101"
  },
  {
   "date": "2025-08-11",
@@ -1476,7 +1576,9 @@
   "pts": 1.5,
   "usd": 3.0,
   "secs": 167.7,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "00:39:58.374"
  },
  {
   "date": "2025-08-11",
@@ -1505,7 +1607,9 @@
   "pts": -2.0,
   "usd": -4.0,
   "secs": 5.3,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "00:54:52.991"
  },
  {
   "date": "2025-08-11",
@@ -1534,7 +1638,9 @@
   "pts": -3.25,
   "usd": -6.5,
   "secs": 56.3,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "00:56:09.246"
  },
  {
   "date": "2025-08-11",
@@ -1563,7 +1669,9 @@
   "pts": -3.75,
   "usd": -7.5,
   "secs": 17.9,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "01:00:00.238"
  },
  {
   "date": "2025-08-11",
@@ -1592,7 +1700,9 @@
   "pts": 1.25,
   "usd": 2.5,
   "secs": 66.7,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "01:02:12.187"
  },
  {
   "date": "2025-08-11",
@@ -1621,7 +1731,9 @@
   "pts": 9.9,
   "usd": 99.0,
   "secs": 5.5,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:29:59.722"
  },
  {
   "date": "2025-08-11",
@@ -1650,7 +1762,9 @@
   "pts": -2.0,
   "usd": -4.0,
   "secs": 2.5,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "09:33:41.139"
  },
  {
   "date": "2025-08-11",
@@ -1679,7 +1793,9 @@
   "pts": -1.5,
   "usd": -3.0,
   "secs": 4.5,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "09:38:59.650"
  },
  {
   "date": "2025-08-11",
@@ -1708,7 +1824,9 @@
   "pts": -0.25,
   "usd": -0.5,
   "secs": 0.6,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "09:41:00.319"
  },
  {
   "date": "2025-08-11",
@@ -1737,7 +1855,9 @@
   "pts": -2.0,
   "usd": -4.0,
   "secs": 2.2,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "09:45:15.376"
  },
  {
   "date": "2025-08-11",
@@ -1766,7 +1886,9 @@
   "pts": -6.25,
   "usd": -12.5,
   "secs": 18.5,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "09:56:32.242"
  },
  {
   "date": "2025-08-11",
@@ -1795,7 +1917,9 @@
   "pts": -1.5,
   "usd": -3.0,
   "secs": 11.9,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "09:59:49.401"
  },
  {
   "date": "2025-08-11",
@@ -1824,7 +1948,9 @@
   "pts": -1.0,
   "usd": -2.0,
   "secs": 2.1,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "10:03:19.159"
  },
  {
   "date": "2025-08-11",
@@ -1853,7 +1979,9 @@
   "pts": 3.0,
   "usd": 6.0,
   "secs": 0.1,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "11:44:24.751"
  },
  {
   "date": "2025-08-11",
@@ -1882,7 +2010,9 @@
   "pts": -3.0,
   "usd": -6.0,
   "secs": 8.5,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "12:24:01.407"
  },
  {
   "date": "2025-08-11",
@@ -1911,7 +2041,9 @@
   "pts": -5.0,
   "usd": -10.0,
   "secs": 9.7,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "12:36:32.657"
  },
  {
   "date": "2025-08-11",
@@ -1940,7 +2072,9 @@
   "pts": -9.0,
   "usd": -18.0,
   "secs": 159.5,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "12:43:09.990"
  },
  {
   "date": "2025-08-11",
@@ -1969,7 +2103,9 @@
   "pts": 3.0,
   "usd": 6.0,
   "secs": 141.5,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "13:47:45.125"
  },
  {
   "date": "2025-08-11",
@@ -1998,7 +2134,9 @@
   "pts": -0.88,
   "usd": -3.5,
   "secs": 262.9,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "13:55:07.508"
  },
  {
   "date": "2025-08-11",
@@ -2027,7 +2165,9 @@
   "pts": 3.0,
   "usd": 6.0,
   "secs": 32.1,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "17:17:19.098"
  },
  {
   "date": "2025-08-11",
@@ -2056,7 +2196,9 @@
   "pts": 3.0,
   "usd": 6.0,
   "secs": 70.3,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "18:15:08.912"
  },
  {
   "date": "2025-08-12",
@@ -2085,7 +2227,9 @@
   "pts": -16.73,
   "usd": -9034.98,
   "secs": 62.0,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "05:33:01.680"
  },
  {
   "date": "2025-08-12",
@@ -2114,7 +2258,9 @@
   "pts": -3.12,
   "usd": -62.5,
   "secs": 0.6,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "06:30:00.263"
  },
  {
   "date": "2025-08-12",
@@ -2143,7 +2289,9 @@
   "pts": 1.55,
   "usd": 15.5,
   "secs": 7.5,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "11:41:09.449"
  },
  {
   "date": "2025-08-12",
@@ -2172,7 +2320,9 @@
   "pts": -1.25,
   "usd": -12.5,
   "secs": 19.6,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "11:45:14.903"
  },
  {
   "date": "2025-08-12",
@@ -2201,7 +2351,9 @@
   "pts": -4.83,
   "usd": -96.5,
   "secs": 1648.9,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "11:48:55.770"
  },
  {
   "date": "2025-08-13",
@@ -2230,7 +2382,9 @@
   "pts": 10.95,
   "usd": 109.5,
   "secs": 13.6,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:29:59.415"
  },
  {
   "date": "2025-08-14",
@@ -2259,7 +2413,9 @@
   "pts": 29.97,
   "usd": 16185.0,
   "secs": 0.2,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "05:30:00.477"
  },
  {
   "date": "2025-08-14",
@@ -2288,7 +2444,9 @@
   "pts": 10.9,
   "usd": 109.0,
   "secs": 94.2,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:06.465"
  },
  {
   "date": "2025-08-15",
@@ -2317,7 +2475,9 @@
   "pts": -20.05,
   "usd": -200.5,
   "secs": 225.6,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "05:29:59.919"
  },
  {
   "date": "2025-08-15",
@@ -2346,7 +2506,9 @@
   "pts": -1.75,
   "usd": -17.5,
   "secs": 1.0,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "06:29:59.733"
  },
  {
   "date": "2025-08-18",
@@ -2375,7 +2537,9 @@
   "pts": 10.95,
   "usd": 109.5,
   "secs": 3.2,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:01.952"
  },
  {
   "date": "2025-08-18",
@@ -2404,7 +2568,9 @@
   "pts": null,
   "usd": null,
   "secs": null,
-  "result": "OPEN"
+  "result": "OPEN",
+  "legs": null,
+  "etime": "15:00:23.764"
  },
  {
   "date": "2025-08-19",
@@ -2433,7 +2599,9 @@
   "pts": 11.0,
   "usd": 110.0,
   "secs": 31.7,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:31:03.786"
  },
  {
   "date": "2025-08-19",
@@ -2462,7 +2630,9 @@
   "pts": -3.3,
   "usd": -33.0,
   "secs": 0.3,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "15:00:31.718"
  },
  {
   "date": "2025-08-20",
@@ -2491,7 +2661,9 @@
   "pts": -147.3,
   "usd": -1473.0,
   "secs": 1032.4,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "06:30:01.511"
  },
  {
   "date": "2025-08-20",
@@ -2520,7 +2692,9 @@
   "pts": 16.08,
   "usd": 3215.0,
   "secs": 37.7,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "11:02:16.876"
  },
  {
   "date": "2025-08-21",
@@ -2549,7 +2723,9 @@
   "pts": 11.0,
   "usd": 2200.0,
   "secs": 2.7,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "05:30:03.300"
  },
  {
   "date": "2025-08-21",
@@ -2578,7 +2754,9 @@
   "pts": 11.1,
   "usd": 111.0,
   "secs": 201.4,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:17.540"
  },
  {
   "date": "2025-08-21",
@@ -2607,7 +2785,9 @@
   "pts": null,
   "usd": null,
   "secs": null,
-  "result": "OPEN"
+  "result": "OPEN",
+  "legs": null,
+  "etime": "15:00:00.635"
  },
  {
   "date": "2025-08-22",
@@ -2636,7 +2816,9 @@
   "pts": 10.9,
   "usd": 109.0,
   "secs": 454.0,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:00.728"
  },
  {
   "date": "2025-08-25",
@@ -2665,7 +2847,9 @@
   "pts": 11.05,
   "usd": 1105.0,
   "secs": 1739.4,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:03.235"
  },
  {
   "date": "2025-08-26",
@@ -2694,7 +2878,9 @@
   "pts": 8.0,
   "usd": 80.0,
   "secs": 73.5,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:04.486"
  },
  {
   "date": "2025-08-27",
@@ -2723,7 +2909,9 @@
   "pts": 7.95,
   "usd": 79.5,
   "secs": 92.1,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:28.996"
  },
  {
   "date": "2025-08-28",
@@ -2752,7 +2940,9 @@
   "pts": 9.95,
   "usd": 99.5,
   "secs": 86.8,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "05:30:02.786"
  },
  {
   "date": "2025-08-28",
@@ -2781,7 +2971,9 @@
   "pts": 8.0,
   "usd": 80.0,
   "secs": 2.8,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:02.305"
  },
  {
   "date": "2025-08-29",
@@ -2810,7 +3002,9 @@
   "pts": 8.0,
   "usd": 160.0,
   "secs": 14.7,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "05:30:38.006"
  },
  {
   "date": "2025-08-29",
@@ -2839,7 +3033,9 @@
   "pts": 8.0,
   "usd": 80.0,
   "secs": 31.3,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:31.831"
  },
  {
   "date": "2025-09-02",
@@ -2868,7 +3064,9 @@
   "pts": 8.05,
   "usd": 80.5,
   "secs": 1.9,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:01.973"
  },
  {
   "date": "2025-09-03",
@@ -2897,7 +3095,9 @@
   "pts": 8.0,
   "usd": 80.0,
   "secs": 44.2,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:12.448"
  },
  {
   "date": "2025-09-04",
@@ -2926,7 +3126,9 @@
   "pts": 8.0,
   "usd": 80.0,
   "secs": 20.6,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:31:00.932"
  },
  {
   "date": "2025-09-05",
@@ -2955,7 +3157,9 @@
   "pts": -27.72,
   "usd": -14970.0,
   "secs": 3.2,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "05:30:01.193"
  },
  {
   "date": "2025-09-05",
@@ -2984,7 +3188,9 @@
   "pts": 7.9,
   "usd": 79.0,
   "secs": 50.1,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:07.272"
  },
  {
   "date": "2025-09-08",
@@ -3013,7 +3219,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 0.9,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:00.308"
  },
  {
   "date": "2025-09-09",
@@ -3042,7 +3250,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 38.6,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:06.219"
  },
  {
   "date": "2025-09-10",
@@ -3071,7 +3281,9 @@
   "pts": 28.75,
   "usd": 57.5,
   "secs": 0.1,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "05:30:01.818"
  },
  {
   "date": "2025-09-10",
@@ -3100,7 +3312,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 0.8,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:00.421"
  },
  {
   "date": "2025-09-11",
@@ -3129,7 +3343,9 @@
   "pts": -25.75,
   "usd": -5150.0,
   "secs": 8.2,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "05:30:07.310"
  },
  {
   "date": "2025-09-11",
@@ -3158,7 +3374,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 4.3,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:02.651"
  },
  {
   "date": "2025-09-12",
@@ -3187,7 +3405,9 @@
   "pts": -12.0,
   "usd": -24.0,
   "secs": 113.6,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "06:33:07.875"
  },
  {
   "date": "2025-09-15",
@@ -3216,7 +3436,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 10.5,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:03.809"
  },
  {
   "date": "2025-09-16",
@@ -3245,7 +3467,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 0.8,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:01.146"
  },
  {
   "date": "2025-09-18",
@@ -3274,7 +3498,9 @@
   "pts": -15.0,
   "usd": -30.0,
   "secs": 2.7,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "06:30:03.905"
  },
  {
   "date": "2025-09-19",
@@ -3303,7 +3529,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 8.3,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:01.228"
  },
  {
   "date": "2025-09-22",
@@ -3332,7 +3560,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 41.7,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:07.474"
  },
  {
   "date": "2025-09-23",
@@ -3361,7 +3591,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 20.9,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:31:58.232"
  },
  {
   "date": "2025-09-24",
@@ -3390,7 +3622,9 @@
   "pts": -20.0,
   "usd": -40.0,
   "secs": 101.2,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "06:31:01.694"
  },
  {
   "date": "2025-10-06",
@@ -3419,7 +3653,9 @@
   "pts": -20.0,
   "usd": -40.0,
   "secs": 9.1,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "06:30:13.619"
  },
  {
   "date": "2025-10-07",
@@ -3448,7 +3684,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 6.7,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:19.590"
  },
  {
   "date": "2025-10-08",
@@ -3477,7 +3715,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 36.1,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:02.818"
  },
  {
   "date": "2025-10-09",
@@ -3506,7 +3746,9 @@
   "pts": 8.75,
   "usd": 17.5,
   "secs": 7.6,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:01.368"
  },
  {
   "date": "2025-10-10",
@@ -3535,7 +3777,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 19.3,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:32.274"
  },
  {
   "date": "2025-10-13",
@@ -3564,7 +3808,9 @@
   "pts": -20.0,
   "usd": -40.0,
   "secs": 4.6,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "06:30:00.929"
  },
  {
   "date": "2025-10-14",
@@ -3593,7 +3839,9 @@
   "pts": 8.25,
   "usd": 16.5,
   "secs": 1.2,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:00.486"
  },
  {
   "date": "2025-10-15",
@@ -3622,7 +3870,9 @@
   "pts": -20.0,
   "usd": -40.0,
   "secs": 14.5,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "06:30:03.069"
  },
  {
   "date": "2025-10-16",
@@ -3651,7 +3901,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 12.3,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:00.269"
  },
  {
   "date": "2025-10-17",
@@ -3680,7 +3932,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 0.3,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:01.225"
  },
  {
   "date": "2025-10-20",
@@ -3709,7 +3963,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 5.7,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:02.860"
  },
  {
   "date": "2025-10-23",
@@ -3738,7 +3994,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 91.6,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:02.796"
  },
  {
   "date": "2025-10-24",
@@ -3767,7 +4025,9 @@
   "pts": 24.25,
   "usd": 4850.0,
   "secs": 3.2,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "05:30:06.267"
  },
  {
   "date": "2025-10-24",
@@ -3796,7 +4056,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 0.8,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:00.401"
  },
  {
   "date": "2025-10-27",
@@ -3825,7 +4087,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 1.1,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:02.228"
  },
  {
   "date": "2025-10-28",
@@ -3854,7 +4118,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 1.2,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:03.145"
  },
  {
   "date": "2025-10-29",
@@ -3883,7 +4149,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 3.0,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:02.283"
  },
  {
   "date": "2025-10-31",
@@ -3912,7 +4180,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 0.3,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:00.192"
  },
  {
   "date": "2025-11-04",
@@ -3941,7 +4211,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 0.3,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:01.059"
  },
  {
   "date": "2025-11-05",
@@ -3970,7 +4242,9 @@
   "pts": -20.0,
   "usd": -40.0,
   "secs": 3.3,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "06:30:01.576"
  },
  {
   "date": "2025-11-06",
@@ -3999,7 +4273,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 0.5,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:29:59.148"
  },
  {
   "date": "2025-11-11",
@@ -4028,7 +4304,9 @@
   "pts": 3.75,
   "usd": 7.5,
   "secs": 627.2,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:00.846"
  },
  {
   "date": "2025-11-12",
@@ -4057,7 +4335,9 @@
   "pts": -124.0,
   "usd": -248.0,
   "secs": 682.2,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "06:30:01.729"
  },
  {
   "date": "2025-11-13",
@@ -4086,7 +4366,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 6.0,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:29:54.388"
  },
  {
   "date": "2025-11-14",
@@ -4115,7 +4397,9 @@
   "pts": -20.0,
   "usd": -40.0,
   "secs": 10.8,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "06:30:01.138"
  },
  {
   "date": "2025-11-14",
@@ -4144,7 +4428,9 @@
   "pts": -10.42,
   "usd": -156.25,
   "secs": 235.6,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "06:42:09.609"
  },
  {
   "date": "2025-11-17",
@@ -4173,7 +4459,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 4.2,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:29:56.130"
  },
  {
   "date": "2025-11-17",
@@ -4202,7 +4490,9 @@
   "pts": 2.0,
   "usd": 30.0,
   "secs": 5.1,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:02.059"
  },
  {
   "date": "2025-11-17",
@@ -4231,7 +4521,9 @@
   "pts": 3.0,
   "usd": 60.0,
   "secs": 14.3,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:29.421"
  },
  {
   "date": "2025-11-18",
@@ -4260,7 +4552,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 0.1,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:00.979"
  },
  {
   "date": "2025-11-19",
@@ -4289,7 +4583,9 @@
   "pts": -20.0,
   "usd": -40.0,
   "secs": 8.4,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "06:30:00.556"
  },
  {
   "date": "2025-11-20",
@@ -4318,7 +4614,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 1.3,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:00.315"
  },
  {
   "date": "2025-11-21",
@@ -4347,7 +4645,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 5.0,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:29:55.367"
  },
  {
   "date": "2025-11-24",
@@ -4376,7 +4676,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 0.5,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:01.327"
  },
  {
   "date": "2025-11-25",
@@ -4405,7 +4707,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 4.8,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "05:29:56.010"
  },
  {
   "date": "2025-11-25",
@@ -4434,7 +4738,9 @@
   "pts": -20.0,
   "usd": -40.0,
   "secs": 3.2,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "06:30:00.257"
  },
  {
   "date": "2025-11-26",
@@ -4463,7 +4769,9 @@
   "pts": -11.5,
   "usd": -23.0,
   "secs": 3.4,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "06:30:01.682"
  },
  {
   "date": "2025-12-02",
@@ -4492,7 +4800,9 @@
   "pts": 8.75,
   "usd": 17.5,
   "secs": 32.4,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:29:59.632"
  },
  {
   "date": "2025-12-03",
@@ -4521,7 +4831,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 97.0,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:00.623"
  },
  {
   "date": "2025-12-04",
@@ -4550,7 +4862,9 @@
   "pts": -11.5,
   "usd": -23.0,
   "secs": 0.1,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "05:30:00.064"
  },
  {
   "date": "2025-12-04",
@@ -4579,7 +4893,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 1.0,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:00.628"
  },
  {
   "date": "2025-12-05",
@@ -4608,7 +4924,9 @@
   "pts": -20.0,
   "usd": -40.0,
   "secs": 9.4,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "06:30:01.157"
  },
  {
   "date": "2025-12-09",
@@ -4637,7 +4955,9 @@
   "pts": -20.0,
   "usd": -40.0,
   "secs": 12.7,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "06:30:01.875"
  },
  {
   "date": "2025-12-10",
@@ -4666,7 +4986,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 0.4,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:02.009"
  },
  {
   "date": "2025-12-11",
@@ -4695,7 +5017,9 @@
   "pts": -19.92,
   "usd": -119.5,
   "secs": 3.7,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "06:30:01.379"
  },
  {
   "date": "2025-12-12",
@@ -4724,7 +5048,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 6.1,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:00.850"
  },
  {
   "date": "2025-12-15",
@@ -4753,7 +5079,9 @@
   "pts": -20.0,
   "usd": -40.0,
   "secs": 6.8,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "06:29:59.538"
  },
  {
   "date": "2025-12-16",
@@ -4782,7 +5110,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 2.2,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:29:59.041"
  },
  {
   "date": "2025-12-17",
@@ -4811,7 +5141,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 3.1,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:03.645"
  },
  {
   "date": "2025-12-18",
@@ -4840,7 +5172,9 @@
   "pts": 28.25,
   "usd": 15255.0,
   "secs": 5.4,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "05:30:01.176"
  },
  {
   "date": "2025-12-18",
@@ -4869,7 +5203,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 1.6,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:00.244"
  },
  {
   "date": "2025-12-19",
@@ -4898,7 +5234,9 @@
   "pts": -20.0,
   "usd": -40.0,
   "secs": 5.9,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "06:30:00.087"
  },
  {
   "date": "2025-12-22",
@@ -4927,7 +5265,9 @@
   "pts": -13.25,
   "usd": -26.5,
   "secs": 85.8,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "06:30:00.455"
  },
  {
   "date": "2025-12-23",
@@ -4956,7 +5296,9 @@
   "pts": -20.0,
   "usd": -40.0,
   "secs": 318.8,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "05:30:11.349"
  },
  {
   "date": "2025-12-23",
@@ -4985,7 +5327,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 12.1,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:29:56.391"
  },
  {
   "date": "2026-01-05",
@@ -5014,7 +5358,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 9.1,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:00.784"
  },
  {
   "date": "2026-01-06",
@@ -5043,7 +5389,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 8.4,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:00.652"
  },
  {
   "date": "2026-01-07",
@@ -5072,7 +5420,9 @@
   "pts": -20.0,
   "usd": -40.0,
   "secs": 16.3,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "06:30:01.436"
  },
  {
   "date": "2026-01-08",
@@ -5101,7 +5451,9 @@
   "pts": -20.0,
   "usd": -40.0,
   "secs": 4.8,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "06:30:00.651"
  },
  {
   "date": "2026-01-12",
@@ -5130,7 +5482,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 0.5,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:00.747"
  },
  {
   "date": "2026-01-13",
@@ -5159,7 +5513,9 @@
   "pts": 4.0,
   "usd": 2160.0,
   "secs": 17.3,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "05:30:00.298"
  },
  {
   "date": "2026-01-14",
@@ -5188,7 +5544,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 0.6,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:00.519"
  },
  {
   "date": "2026-01-15",
@@ -5217,7 +5575,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 14.4,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:29:56.942"
  },
  {
   "date": "2026-02-13",
@@ -5246,7 +5606,9 @@
   "pts": 24.25,
   "usd": 13095.0,
   "secs": 17.8,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "05:30:01.168"
  },
  {
   "date": "2026-03-03",
@@ -5275,7 +5637,9 @@
   "pts": 7.0,
   "usd": 700.0,
   "secs": 96.0,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:03.842"
  },
  {
   "date": "2026-03-03",
@@ -5304,7 +5668,9 @@
   "pts": 9.5,
   "usd": 380.0,
   "secs": 291.4,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:31:54.242"
  },
  {
   "date": "2026-03-05",
@@ -5333,7 +5699,9 @@
   "pts": -104.5,
   "usd": -4180.0,
   "secs": 304.3,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "06:29:56.952"
  },
  {
   "date": "2026-03-05",
@@ -5362,7 +5730,9 @@
   "pts": 3.5,
   "usd": 350.0,
   "secs": 63.8,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:06.502"
  },
  {
   "date": "2026-03-06",
@@ -5391,7 +5761,9 @@
   "pts": 65.0,
   "usd": 2600.0,
   "secs": 1819.9,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:29:55.550"
  },
  {
   "date": "2026-03-06",
@@ -5420,7 +5792,9 @@
   "pts": 7.0,
   "usd": 700.0,
   "secs": 3581.9,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:21.950"
  },
  {
   "date": "2026-03-11",
@@ -5449,7 +5823,9 @@
   "pts": -48.0,
   "usd": -25920.0,
   "secs": 16.7,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "05:30:06.696"
  },
  {
   "date": "2026-03-20",
@@ -5478,7 +5854,9 @@
   "pts": -13.75,
   "usd": -1375.0,
   "secs": 6.3,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "06:29:55.285"
  },
  {
   "date": "2026-03-27",
@@ -5507,7 +5885,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 0.3,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:29:59.596"
  },
  {
   "date": "2026-04-10",
@@ -5536,7 +5916,9 @@
   "pts": -39.0,
   "usd": -21060.0,
   "secs": 14.2,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "05:29:58.428"
  },
  {
   "date": "2026-06-29",
@@ -5565,7 +5947,9 @@
   "pts": 15.0,
   "usd": 30.0,
   "secs": 7.6,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:29:54.002"
  },
  {
   "date": "2026-07-31",
@@ -5594,7 +5978,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 23.8,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:29:58.129"
  },
  {
   "date": "2026-08-31",
@@ -5623,7 +6009,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 2.2,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:29:58.150"
  },
  {
   "date": "2026-09-11",
@@ -5652,7 +6040,9 @@
   "pts": 30.75,
   "usd": 16605.0,
   "secs": 1.3,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "05:30:06.330"
  },
  {
   "date": "2026-09-11",
@@ -5681,7 +6071,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 0.5,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:01.252"
  },
  {
   "date": "2026-09-21",
@@ -5710,7 +6102,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 0.3,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:00.057"
  },
  {
   "date": "2026-09-23",
@@ -5739,7 +6133,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 4.2,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:29:55.921"
  },
  {
   "date": "2026-10-26",
@@ -5768,7 +6164,9 @@
   "pts": 8.0,
   "usd": 160.0,
   "secs": 0.9,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:00.021"
  },
  {
   "date": "2026-11-01",
@@ -5797,7 +6195,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 0.8,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "15:04:57.246"
  },
  {
   "date": "2026-11-08",
@@ -5826,7 +6226,9 @@
   "pts": -23.5,
   "usd": -47.0,
   "secs": 0.0,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "15:00:00.299"
  },
  {
   "date": "2026-11-09",
@@ -5855,7 +6257,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 2.0,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:29:58.395"
  },
  {
   "date": "2026-11-09",
@@ -5884,7 +6288,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 0.2,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "15:00:04.398"
  },
  {
   "date": "2026-11-10",
@@ -5913,18 +6319,20 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 4.9,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:29:53.824"
  },
  {
   "date": "2026-11-11",
   "dow": "Wed",
-  "time": "06:29:58.625",
+  "time": "06:29:58.682",
   "session": "9:30 NY Open",
   "start": "06:30",
-  "vs": -1.4,
+  "vs": -1.3,
   "news": "",
-  "strat": "No SL",
-  "version": "No SL v1.0 (V6)",
+  "strat": "OSOK history",
+  "version": "history (NT8 database)",
   "acct": "Paper 2",
   "paper": true,
   "inst": "MNQ 12-26",
@@ -5942,18 +6350,20 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 8.7,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:29:58.682"
  },
  {
   "date": "2026-11-12",
   "dow": "Thu",
-  "time": "06:30:00.676",
+  "time": "06:30:00.716",
   "session": "9:30 NY Open",
   "start": "06:30",
   "vs": 0.7,
   "news": "",
-  "strat": "No SL",
-  "version": "No SL v1.0 (V6)",
+  "strat": "OSOK history",
+  "version": "history (NT8 database)",
   "acct": "Paper 2",
   "paper": true,
   "inst": "MNQ 12-26",
@@ -5971,18 +6381,20 @@
   "pts": 8.75,
   "usd": 17.5,
   "secs": 0.3,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:00.716"
  },
  {
   "date": "2026-11-12",
   "dow": "Thu",
-  "time": "14:59:59.856",
+  "time": "14:59:59.904",
   "session": "18:00 Globex",
   "start": "15:00",
   "vs": -0.1,
   "news": "",
-  "strat": "No SL",
-  "version": "No SL v1.0 (V6)",
+  "strat": "OSOK history",
+  "version": "history (NT8 database)",
   "acct": "Paper 4",
   "paper": true,
   "inst": "MNQ 12-26",
@@ -5999,19 +6411,21 @@
   "tpl": 28408.75,
   "pts": 8.0,
   "usd": 16.0,
-  "secs": 1.7,
-  "result": "WIN"
+  "secs": 1.6,
+  "result": "WIN",
+  "legs": null,
+  "etime": "14:59:59.904"
  },
  {
   "date": "2026-11-13",
   "dow": "Fri",
-  "time": "05:29:57.600",
+  "time": "05:29:58.547",
   "session": "8:30 News",
   "start": "05:30",
-  "vs": -2.4,
+  "vs": -1.5,
   "news": "PPI",
-  "strat": "No SL",
-  "version": "No SL v1.x",
+  "strat": "OSOK history",
+  "version": "history (NT8 database)",
   "acct": "Paper 1",
   "paper": true,
   "inst": "MNQ 12-26",
@@ -6024,23 +6438,25 @@
   "slip": 0.75,
   "exit": 28453.25,
   "xname": "TakeProfit",
-  "xtime": "05:30:04",
+  "xtime": "05:30:05",
   "tpl": 28444.5,
   "pts": 16.75,
   "usd": 33.5,
   "secs": 6.7,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "05:29:58.547"
  },
  {
   "date": "2026-11-13",
   "dow": "Fri",
-  "time": "06:29:59.042",
+  "time": "06:29:59.073",
   "session": "9:30 NY Open",
   "start": "06:30",
-  "vs": -1.0,
+  "vs": -0.9,
   "news": "",
-  "strat": "No SL",
-  "version": "No SL v1.x",
+  "strat": "OSOK history",
+  "version": "history (NT8 database)",
   "acct": "Paper 2",
   "paper": true,
   "inst": "MNQ 12-26",
@@ -6057,19 +6473,21 @@
   "tpl": 28382.25,
   "pts": 8.0,
   "usd": 16.0,
-  "secs": 0.4,
-  "result": "WIN"
+  "secs": 0.3,
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:29:59.073"
  },
  {
   "date": "2026-11-15",
   "dow": "Sun",
-  "time": "15:00:01.565",
+  "time": "15:00:01.610",
   "session": "18:00 Globex",
   "start": "15:00",
   "vs": 1.6,
   "news": "",
-  "strat": "No SL",
-  "version": "No SL v1.x",
+  "strat": "OSOK history",
+  "version": "history (NT8 database)",
   "acct": "Paper 3",
   "paper": true,
   "inst": "MNQ 12-26",
@@ -6086,19 +6504,21 @@
   "tpl": 28090.25,
   "pts": 28.75,
   "usd": 57.5,
-  "secs": 0.2,
-  "result": "WIN"
+  "secs": 0.1,
+  "result": "WIN",
+  "legs": null,
+  "etime": "15:00:01.610"
  },
  {
   "date": "2026-11-16",
   "dow": "Mon",
-  "time": "06:30:00.582",
+  "time": "06:30:00.634",
   "session": "9:30 NY Open",
   "start": "06:30",
   "vs": 0.6,
   "news": "",
-  "strat": "No SL",
-  "version": "No SL v1.x",
+  "strat": "OSOK history",
+  "version": "history (NT8 database)",
   "acct": "Paper 2",
   "paper": true,
   "inst": "MNQ 12-26",
@@ -6115,19 +6535,21 @@
   "tpl": 27679.75,
   "pts": 8.0,
   "usd": 16.0,
-  "secs": 560.5,
-  "result": "WIN"
+  "secs": 560.4,
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:00.634"
  },
  {
   "date": "2026-11-16",
   "dow": "Mon",
-  "time": "15:04:58.683",
+  "time": "15:04:58.869",
   "session": "18:00 Globex",
   "start": "15:05",
-  "vs": -1.3,
+  "vs": -1.1,
   "news": "",
-  "strat": "No SL",
-  "version": "No SL v1.x",
+  "strat": "OSOK history",
+  "version": "history (NT8 database)",
   "acct": "Paper 1",
   "paper": true,
   "inst": "MNQ 12-26",
@@ -6144,8 +6566,10 @@
   "tpl": 27264.0,
   "pts": 8.0,
   "usd": 16.0,
-  "secs": 5.7,
-  "result": "WIN"
+  "secs": 5.8,
+  "result": "WIN",
+  "legs": null,
+  "etime": "15:04:58.869"
  },
  {
   "date": "2026-11-17",
@@ -6174,7 +6598,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 5.3,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "05:30:00.472"
  },
  {
   "date": "2026-11-17",
@@ -6203,7 +6629,9 @@
   "pts": 8.25,
   "usd": 16.5,
   "secs": 0.2,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:00.459"
  },
  {
   "date": "2026-11-17",
@@ -6232,7 +6660,9 @@
   "pts": 16.0,
   "usd": 32.0,
   "secs": 3.1,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "15:00:02.783"
  },
  {
   "date": "2026-11-17",
@@ -6261,7 +6691,9 @@
   "pts": -37.5,
   "usd": -75.0,
   "secs": 100.5,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "19:02:00.086"
  },
  {
   "date": "2026-11-17",
@@ -6290,7 +6722,9 @@
   "pts": 15.0,
   "usd": 30.0,
   "secs": 311.7,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "19:11:26.597"
  },
  {
   "date": "2026-11-17",
@@ -6319,7 +6753,9 @@
   "pts": 15.0,
   "usd": 30.0,
   "secs": 52.2,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "19:37:30.093"
  },
  {
   "date": "2026-11-17",
@@ -6348,7 +6784,9 @@
   "pts": -14.85,
   "usd": -29.7,
   "secs": 694.8,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "19:47:55.926"
  },
  {
   "date": "2026-11-17",
@@ -6377,7 +6815,9 @@
   "pts": 8.5,
   "usd": 17.0,
   "secs": 263.4,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "20:02:18.821"
  },
  {
   "date": "2026-11-17",
@@ -6406,7 +6846,9 @@
   "pts": 15.0,
   "usd": 30.0,
   "secs": 23.6,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "20:17:02.621"
  },
  {
   "date": "2026-11-17",
@@ -6435,7 +6877,9 @@
   "pts": 15.0,
   "usd": 30.0,
   "secs": 20.5,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "20:20:02.777"
  },
  {
   "date": "2026-11-17",
@@ -6464,7 +6908,9 @@
   "pts": 5.75,
   "usd": 11.5,
   "secs": 374.5,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "20:21:32.718"
  },
  {
   "date": "2026-11-18",
@@ -6493,7 +6939,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 18.2,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:02.217"
  },
  {
   "date": "2026-11-18",
@@ -6522,7 +6970,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 1.4,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "15:05:02.173"
  },
  {
   "date": "2026-11-19",
@@ -6551,7 +7001,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 5.3,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:29:57.288"
  },
  {
   "date": "2026-11-19",
@@ -6580,7 +7032,9 @@
   "pts": 7.5,
   "usd": 15.0,
   "secs": 2.5,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "09:10:53.585"
  },
  {
   "date": "2026-11-19",
@@ -6609,7 +7063,9 @@
   "pts": 7.5,
   "usd": 15.0,
   "secs": 0.4,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "09:15:43.476"
  },
  {
   "date": "2026-11-19",
@@ -6638,7 +7094,9 @@
   "pts": 7.5,
   "usd": 15.0,
   "secs": 5.1,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "09:38:25.701"
  },
  {
   "date": "2026-11-19",
@@ -6667,7 +7125,9 @@
   "pts": 15.0,
   "usd": 30.0,
   "secs": 42.7,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "10:31:25.414"
  },
  {
   "date": "2026-11-19",
@@ -6696,7 +7156,9 @@
   "pts": -37.75,
   "usd": -75.5,
   "secs": 109.5,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "10:46:08.078"
  },
  {
   "date": "2026-11-19",
@@ -6725,7 +7187,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 6.8,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "15:00:02.802"
  },
  {
   "date": "2026-11-19",
@@ -6754,7 +7218,9 @@
   "pts": 15.0,
   "usd": 30.0,
   "secs": 11.4,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "19:02:08.043"
  },
  {
   "date": "2026-11-19",
@@ -6783,7 +7249,9 @@
   "pts": 7.5,
   "usd": 15.0,
   "secs": 11.4,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "19:18:20.079"
  },
  {
   "date": "2026-11-19",
@@ -6812,7 +7280,9 @@
   "pts": -75.0,
   "usd": -150.0,
   "secs": 470.9,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "19:26:24.634"
  },
  {
   "date": "2026-11-19",
@@ -6841,7 +7311,9 @@
   "pts": 6.75,
   "usd": 13.5,
   "secs": 55.2,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "19:35:44.289"
  },
  {
   "date": "2026-11-19",
@@ -6870,7 +7342,9 @@
   "pts": -6.62,
   "usd": -13.25,
   "secs": 52.4,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "19:45:14.549"
  },
  {
   "date": "2026-11-19",
@@ -6899,7 +7373,9 @@
   "pts": -5.0,
   "usd": -10.0,
   "secs": 228.1,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "20:12:30.202"
  },
  {
   "date": "2026-11-19",
@@ -6928,7 +7404,9 @@
   "pts": 1.9,
   "usd": 38.0,
   "secs": 30.5,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "20:39:29.309"
  },
  {
   "date": "2026-11-19",
@@ -6957,7 +7435,22 @@
   "pts": 7.5,
   "usd": 150.0,
   "secs": 84.2,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": [
+   [
+    "Target1",
+    26400.75,
+    4,
+    "20:42:49.887"
+   ],
+   [
+    "Close",
+    26396.541666666668,
+    6,
+    "20:43:05.799"
+   ]
+  ],
+  "etime": "20:41:41.594"
  },
  {
   "date": "2026-11-19",
@@ -6986,7 +7479,28 @@
   "pts": 19.92,
   "usd": 119.5,
   "secs": 40.8,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": [
+   [
+    "Target1",
+    26305.25,
+    1,
+    "21:25:06.094"
+   ],
+   [
+    "Target2",
+    26315.25,
+    1,
+    "21:25:11.146"
+   ],
+   [
+    "Target3",
+    26325.25,
+    1,
+    "21:25:16.682"
+   ]
+  ],
+  "etime": "21:24:35.905"
  },
  {
   "date": "2026-11-19",
@@ -7015,7 +7529,9 @@
   "pts": 10.0,
   "usd": 20.0,
   "secs": 9.0,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "22:25:53.912"
  },
  {
   "date": "2026-11-19",
@@ -7044,7 +7560,9 @@
   "pts": -17.0,
   "usd": -34.0,
   "secs": 72.3,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "22:58:22.707"
  },
  {
   "date": "2026-11-20",
@@ -7073,7 +7591,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 0.5,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:00.109"
  },
  {
   "date": "2026-11-20",
@@ -7102,7 +7622,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 8.3,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "10:47:56.710"
  },
  {
   "date": "2026-11-20",
@@ -7131,7 +7653,9 @@
   "pts": 5.0,
   "usd": 10.0,
   "secs": 0.9,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "10:54:56.117"
  },
  {
   "date": "2026-11-20",
@@ -7160,7 +7684,9 @@
   "pts": -16.0,
   "usd": -32.0,
   "secs": 44.4,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "18:03:51.510"
  },
  {
   "date": "2026-11-22",
@@ -7189,7 +7715,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 483.4,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "15:00:04.748"
  },
  {
   "date": "2026-11-22",
@@ -7218,7 +7746,9 @@
   "pts": 12.0,
   "usd": 24.0,
   "secs": 0.1,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "15:00:05.226"
  },
  {
   "date": "2026-11-23",
@@ -7247,7 +7777,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 0.3,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:03.565"
  },
  {
   "date": "2026-11-23",
@@ -7276,7 +7808,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 0.7,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "15:00:10.369"
  },
  {
   "date": "2026-11-24",
@@ -7305,7 +7839,9 @@
   "pts": -12.25,
   "usd": -24.5,
   "secs": 1.1,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "06:29:57.021"
  },
  {
   "date": "2026-11-24",
@@ -7334,7 +7870,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 0.8,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:29:57.359"
  },
  {
   "date": "2026-11-24",
@@ -7363,7 +7901,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 3.2,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "15:00:02.992"
  },
  {
   "date": "2026-11-25",
@@ -7392,7 +7932,9 @@
   "pts": 10.0,
   "usd": 20.0,
   "secs": 8.4,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "05:29:56.111"
  },
  {
   "date": "2026-11-25",
@@ -7421,7 +7963,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 0.7,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:00.175"
  },
  {
   "date": "2026-11-26",
@@ -7450,7 +7994,9 @@
   "pts": 8.75,
   "usd": 17.5,
   "secs": 0.3,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:00.037"
  },
  {
   "date": "2026-11-27",
@@ -7479,7 +8025,9 @@
   "pts": -12.0,
   "usd": -24.0,
   "secs": 0.7,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "06:29:59.924"
  },
  {
   "date": "2026-11-27",
@@ -7508,7 +8056,9 @@
   "pts": 9.5,
   "usd": 19.0,
   "secs": 0.3,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:00.514"
  },
  {
   "date": "2026-11-30",
@@ -7537,7 +8087,9 @@
   "pts": 15.0,
   "usd": 30.0,
   "secs": 0.6,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:29:59.630"
  },
  {
   "date": "2026-11-30",
@@ -7566,7 +8118,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 9.8,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "15:06:00.452"
  },
  {
   "date": "2026-12-01",
@@ -7595,7 +8149,9 @@
   "pts": -12.0,
   "usd": -24.0,
   "secs": 4.3,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "06:29:54.999"
  },
  {
   "date": "2026-12-01",
@@ -7624,7 +8180,9 @@
   "pts": -12.0,
   "usd": -24.0,
   "secs": 0.8,
-  "result": "LOSS"
+  "result": "LOSS",
+  "legs": null,
+  "etime": "15:00:02.398"
  },
  {
   "date": "2026-12-02",
@@ -7653,7 +8211,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 0.6,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:00.039"
  },
  {
   "date": "2026-12-02",
@@ -7682,7 +8242,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 43.9,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "15:00:05.656"
  },
  {
   "date": "2026-12-03",
@@ -7711,7 +8273,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 2.6,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:01.642"
  },
  {
   "date": "2026-12-04",
@@ -7740,7 +8304,9 @@
   "pts": 65.5,
   "usd": 131.0,
   "secs": 1.4,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "05:29:59.669"
  },
  {
   "date": "2026-12-04",
@@ -7769,7 +8335,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 365.9,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "05:48:03.068"
  },
  {
   "date": "2026-12-04",
@@ -7798,7 +8366,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 3.4,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:29:56.729"
  },
  {
   "date": "2026-12-04",
@@ -7827,7 +8397,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 6.1,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:44:55.128"
  },
  {
   "date": "2026-12-04",
@@ -7856,7 +8428,9 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 2.8,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:59:57.032"
  },
  {
   "date": "2026-12-04",
@@ -7885,6 +8459,313 @@
   "pts": 8.0,
   "usd": 16.0,
   "secs": 1.0,
-  "result": "WIN"
+  "result": "WIN",
+  "legs": null,
+  "etime": "07:09:59.678"
+ },
+ {
+  "date": "2026-12-07",
+  "dow": "Mon",
+  "time": "06:29:59.569",
+  "session": "9:30 NY Open",
+  "start": "06:30",
+  "vs": -0.4,
+  "news": "",
+  "strat": "With SL",
+  "version": "With SL v1.x",
+  "acct": "Live 1",
+  "paper": false,
+  "inst": "MNQ 12-26",
+  "root": "MNQ",
+  "pv": 2.0,
+  "side": "LONG",
+  "qty": 1,
+  "stop": 26600.5,
+  "entry": 26600.5,
+  "slip": 0.0,
+  "exit": 26608.5,
+  "xname": "TakeProfit",
+  "xtime": "06:30:01",
+  "tpl": 26608.5,
+  "pts": 8.0,
+  "usd": 16.0,
+  "secs": 2.1,
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:29:59.569"
+ },
+ {
+  "date": "2026-12-07",
+  "dow": "Mon",
+  "time": "15:00:04.519",
+  "session": "18:00 Globex",
+  "start": "15:00",
+  "vs": 4.5,
+  "news": "",
+  "strat": "With SL",
+  "version": "With SL v1.x",
+  "acct": "Paper 3",
+  "paper": true,
+  "inst": "MNQ 12-26",
+  "root": "MNQ",
+  "pv": 2.0,
+  "side": "SHORT",
+  "qty": 1,
+  "stop": 26539.75,
+  "entry": 26531.25,
+  "slip": 8.5,
+  "exit": 26533.0,
+  "xname": "StopLossMkt",
+  "xtime": "15:00:04",
+  "tpl": null,
+  "pts": -1.75,
+  "usd": -3.5,
+  "secs": 0.3,
+  "result": "LOSS",
+  "legs": null,
+  "etime": "15:00:04.519"
+ },
+ {
+  "date": "2026-12-07",
+  "dow": "Mon",
+  "time": "15:05:01.553",
+  "session": "18:00 Globex",
+  "start": "15:05",
+  "vs": 1.6,
+  "news": "",
+  "strat": "No SL",
+  "version": "No SL v1.x",
+  "acct": "Paper 6",
+  "paper": true,
+  "inst": "MNQ 12-26",
+  "root": "MNQ",
+  "pv": 2.0,
+  "side": "SHORT",
+  "qty": 1,
+  "stop": 26538.0,
+  "entry": 26538.5,
+  "slip": -0.5,
+  "exit": 26530.5,
+  "xname": "TakeProfit",
+  "xtime": "15:05:02",
+  "tpl": 26530.5,
+  "pts": 8.0,
+  "usd": 16.0,
+  "secs": 1.1,
+  "result": "WIN",
+  "legs": null,
+  "etime": "15:05:01.553"
+ },
+ {
+  "date": "2026-12-09",
+  "dow": "Wed",
+  "time": "06:30:01.023",
+  "session": "9:30 NY Open",
+  "start": "06:30",
+  "vs": 1.0,
+  "news": "",
+  "strat": "With SL",
+  "version": "With SL v1.x",
+  "acct": "Paper 3",
+  "paper": true,
+  "inst": "MNQ 12-26",
+  "root": "MNQ",
+  "pv": 2.0,
+  "side": "LONG",
+  "qty": 1,
+  "stop": 26590.0,
+  "entry": 26590.25,
+  "slip": 0.25,
+  "exit": 26598.25,
+  "xname": "TakeProfit",
+  "xtime": "06:30:01",
+  "tpl": 26598.25,
+  "pts": 8.0,
+  "usd": 16.0,
+  "secs": 0.7,
+  "result": "WIN",
+  "legs": null,
+  "etime": "06:30:01.023"
+ },
+ {
+  "date": "2026-12-09",
+  "dow": "Wed",
+  "time": "15:00:02.716",
+  "session": "18:00 Globex",
+  "start": "15:00",
+  "vs": 2.7,
+  "news": "",
+  "strat": "No SL",
+  "version": "No SL v1.x",
+  "acct": "Paper 1",
+  "paper": true,
+  "inst": "MNQ 12-26",
+  "root": "MNQ",
+  "pv": 2.0,
+  "side": "SHORT",
+  "qty": 1,
+  "stop": 27023.25,
+  "entry": 27019.5,
+  "slip": 3.75,
+  "exit": 27011.5,
+  "xname": "TakeProfit",
+  "xtime": "15:00:04",
+  "tpl": 27011.5,
+  "pts": 8.0,
+  "usd": 16.0,
+  "secs": 1.6,
+  "result": "WIN",
+  "legs": null,
+  "etime": "15:00:02.716"
+ },
+ {
+  "date": "2026-12-10",
+  "dow": "Thu",
+  "time": "05:29:58.486",
+  "session": "8:30 News",
+  "start": "05:30",
+  "vs": -1.5,
+  "news": "CPI",
+  "strat": "With SL MTP",
+  "version": "With SL MTP v1.x",
+  "acct": "Paper 4",
+  "paper": true,
+  "inst": "MNQ 12-26",
+  "root": "MNQ",
+  "pv": 2.0,
+  "side": "LONG",
+  "qty": 3,
+  "stop": 26755.0,
+  "entry": 26755.0,
+  "slip": 0.0,
+  "exit": 26790.0,
+  "xname": "TP1+TP2+TP3",
+  "xtime": "05:29:58",
+  "tpl": null,
+  "pts": 35.0,
+  "usd": 210.0,
+  "secs": 0.3,
+  "result": "WIN",
+  "legs": [
+   [
+    "TP1",
+    26780.0,
+    1,
+    "05:29:58.645"
+   ],
+   [
+    "TP2",
+    26790.0,
+    1,
+    "05:29:58.688"
+   ],
+   [
+    "TP3",
+    26800.0,
+    1,
+    "05:29:58.743"
+   ]
+  ],
+  "etime": "05:29:58.486"
+ },
+ {
+  "date": "2026-12-10",
+  "dow": "Thu",
+  "time": "06:29:58.791",
+  "session": "9:30 NY Open",
+  "start": "06:30",
+  "vs": -1.2,
+  "news": "",
+  "strat": "With SL MTP",
+  "version": "With SL MTP v1.x",
+  "acct": "Paper 3",
+  "paper": true,
+  "inst": "MNQ 12-26",
+  "root": "MNQ",
+  "pv": 2.0,
+  "side": "LONG",
+  "qty": 3,
+  "stop": 26589.5,
+  "entry": 26590.416666666668,
+  "slip": 0.92,
+  "exit": 26593.8333,
+  "xname": "TP1+SL2+SL3",
+  "xtime": "06:30:00",
+  "tpl": null,
+  "pts": 3.42,
+  "usd": 20.5,
+  "secs": 1.3,
+  "result": "WIN",
+  "legs": [
+   [
+    "TP1",
+    26598.5,
+    1,
+    "06:29:59.909"
+   ],
+   [
+    "SL2",
+    26591.5,
+    1,
+    "06:30:00.080"
+   ],
+   [
+    "SL3",
+    26591.5,
+    1,
+    "06:30:00.124"
+   ]
+  ],
+  "etime": "06:29:58.791"
+ },
+ {
+  "date": "2026-12-10",
+  "dow": "Thu",
+  "time": "15:00:00.608",
+  "session": "18:00 Globex",
+  "start": "15:00",
+  "vs": 0.6,
+  "news": "",
+  "strat": "With SL MTP",
+  "version": "With SL MTP v1.x",
+  "acct": "Paper 12",
+  "paper": true,
+  "inst": "MNQ 12-26",
+  "root": "MNQ",
+  "pv": 2.0,
+  "side": "SHORT",
+  "qty": 3,
+  "stop": 25917.0,
+  "entry": 25914.666666666668,
+  "slip": 2.33,
+  "exit": 25910.9167,
+  "xname": "TP1+SL2+SL3",
+  "xtime": "15:00:01",
+  "tpl": null,
+  "pts": 3.75,
+  "usd": 22.5,
+  "secs": 0.9,
+  "result": "WIN",
+  "legs": [
+   [
+    "TP1",
+    25906.75,
+    1,
+    "15:00:01.175"
+   ],
+   [
+    "SL2",
+    25913.0,
+    1,
+    "15:00:01.432"
+   ],
+   [
+    "SL3",
+    25913.0,
+    1,
+    "15:00:01.515"
+   ]
+  ],
+  "etime": "15:00:00.608"
  }
 ]
