@@ -4,7 +4,8 @@ Jachbit 2026
 
 Reads NinjaTrader 8's own log files (Documents\NinjaTrader 8\log\log.*.en.txt), finds every timed OSOK trade
 (entry = BuyStop / SellStop fill from an OSOK No SL or With SL strategy, exit = the next TakeProfit / StopLoss /
-StopLossMkt fill on the same account + instrument) and writes the OSOK Stats page in the F.O.C.U.S. page template style.
+StopLossMkt fill on the same account + instrument; MTP strategies: TP1-3 / SL1-3 fills until every contract is closed)
+and writes the OSOK Stats page in the F.O.C.U.S. page template style.
 
 The page has a filter bar - OSOK Time (the times in osok_times.txt + Other times), Strategy (No SL / With SL /
 ATM Entry), Account (Paper / Live / one account), News (CPI / PPI / ... from news_events.txt) and a date range.
@@ -45,6 +46,17 @@ HISTORY_EXIT_NAMES = {"TakeProfit", "StopLoss", "StopLossMkt", "Close", "Exit", 
 HISTORY_UNNAMED_EXIT_SEC = 30 * 60   # an unnamed fill (manual / prop-platform close) counts as the exit only this soon
 DB_ACTIONS = {0: "Buy", 1: "Buy to cover", 2: "Sell", 3: "Sell short"}
 LOCAL_OUT = os.path.join(HERE, "local", "OSOK_Stats.html")
+# NinjaTrader deletes old log files after a few weeks: every build copies them here first (local\ is never uploaded,
+# the logs carry real account names) and reads the archive + the live folder, so a trade keeps its exact strategy.
+LOG_ARCHIVE = os.path.join(HERE, "local", "nt8_logs")
+# Trade charts - LOCAL copy only (the bars are Databento / Tastytrade data from FOCUS-FUTURES-EDGE: never published).
+# Read-only: the bar cache files are only read, never written. Missing files = no charts, the page still builds.
+EDGE_CACHE = os.path.join(os.path.dirname(HERE), "FOCUS-FUTURES-EDGE", "data", "cache")
+CHART_FILES = {"MNQ": "NQ", "NQ": "NQ", "MES": "ES", "ES": "ES"}     # instrument root -> <ticker>_1m.parquet
+CHART_LIB = os.path.join(HERE, "vendor", "lightweight-charts.standalone.production.js")   # Apache 2.0, TradingView
+CHART_BEFORE_MIN, CHART_AFTER_MIN, CHART_MAX_MIN = 15, 20, 180
+MONTH_CODE = "FGHJKMNQUVXZ"
+ORDER_LOG = []      # every state line of the OSOK orders (filled by parse_logs) -> price lines on the charts
 DOCS_OUT = os.path.join(HERE, "docs", "index.html")
 DOCS_JSON = os.path.join(HERE, "docs", "trades.json")
 ACCOUNTS_FILE = os.path.join(HERE, "local", "accounts.txt")
@@ -65,7 +77,9 @@ POINT_VALUE = {"MNQ": 2.0, "MES": 5.0, "NQ": 20.0, "ES": 50.0, "M2K": 5.0, "RTY"
                "GC": 100.0, "MGC": 10.0, "CL": 1000.0, "MCL": 100.0, "SI": 5000.0, "SIL": 1000.0}
 ENTRY_NAMES = {"BuyStop", "SellStop"}
 EXIT_NAMES = {"TakeProfit", "StopLoss", "StopLossMkt"}
-STRATS = {  # strategy name prefix -> (Strategy filter value, version label)
+STRATS = {  # strategy name prefix -> (Strategy filter value, version label); MTP first (it shares the prefix)
+    "OSOK_AutoStopOrder_OCO_NoSL_MTP":   ("No SL MTP",   "No SL MTP v1.x"),
+    "OSOK_AutoStopOrder_OCO_WithSL_MTP": ("With SL MTP", "With SL MTP v1.x"),
     "AutoStopOrderOCOGV6_NoSL":      ("No SL",   "No SL v1.0 (V6)"),
     "OSOK_AutoStopOrder_OCO_NoSL":   ("No SL",   "No SL v1.x"),
     "AutoStopOrderOCOGV7_WithSL":    ("With SL", "With SL v1.0 (V7)"),
@@ -76,6 +90,8 @@ STRATS = {  # strategy name prefix -> (Strategy filter value, version label)
 ATM_OCO = "OSOKATM_"
 ATM_STRAT = ("ATM Entry", "ATM Level Entry")
 ATM_EXIT_RE = re.compile(r"^(Target[1-3]|Stop[1-3]?|StopMkt|Close)$")
+# Multi TP (MTP) strategies: one TP<n> + SL<n> pair per leg, StopLossMkt = exit at market; closed leg by leg
+MTP_EXIT_NAMES = {"TP1", "TP2", "TP3", "SL1", "SL2", "SL3", "StopLossMkt"}
 # start time (PC / Pacific) -> OSOK Time
 # default list - the real list is osok_times.txt (written with these lines the first time)
 DEFAULT_SESSIONS = [("05:30", "8:30 News"), ("06:30", "9:30 NY Open"), ("15:00", "18:00 Globex"), ("15:05", "18:00 Globex")]
@@ -114,7 +130,12 @@ def is_news_time(label):
 
 ORDER_RE = re.compile(r"Order='[^/]+/([^']+)' Name='([^']+)' New state='Filled' Instrument='([^']+)' Action='([^']+)' "
                       r"Limit price=([\d.]+) Stop price=([\d.]+) Quantity=(\d+) Type='([^']+)'.*?Filled=(\d+) Fill price=([\d.]+)")
-ENABLE_RE = re.compile(r"Enabling NinjaScript strategy '([^'/]+)/")
+ENABLE_RE = re.compile(r"Enabling NinjaScript strategy '([^'/]+)/(\d+)'")
+SUBMIT_RE = re.compile(r"NinjaScript strategy '[^'/]*/(\d+)' submitting order")
+SUBMITTED_RE = re.compile(r"Order='([0-9a-f]+)/[^']*' Name='[^']*' New state='Submitted'")
+GUID_RE = re.compile(r"Order='([0-9a-f]+)/")
+STATE_RE = re.compile(r"Order='([0-9a-f]+)/([^']+)' Name='([^']*)' New state='([^']+)' Instrument='([^']+)' Action='[^']+' "
+                      r"Limit price=([\d.]+) Stop price=([\d.]+)")
 OCO_RE = re.compile(r"Oco='([^']*)'")
 
 
@@ -155,10 +176,33 @@ def load_news():
     return tags
 
 
+def archive_logs():
+    """Copy NinjaTrader's log.*.en.txt files into local\\nt8_logs (new or grown files only; nothing is ever deleted
+    there). NinjaTrader's own files are only read."""
+    os.makedirs(LOG_ARCHIVE, exist_ok=True)
+    n = 0
+    for src in glob.glob(os.path.join(LOG_DIR, "log.*.en.txt")):
+        dst = os.path.join(LOG_ARCHIVE, os.path.basename(src))
+        if not os.path.exists(dst) or os.path.getsize(dst) != os.path.getsize(src):
+            shutil.copy2(src, dst)
+            n += 1
+    return n
+
+
+def log_files():
+    """Archive + live log files by name; the live copy wins when both exist (today's file is still growing)."""
+    files = {os.path.basename(p): p for p in glob.glob(os.path.join(LOG_ARCHIVE, "log.*.en.txt"))}
+    files.update({os.path.basename(p): p for p in glob.glob(os.path.join(LOG_DIR, "log.*.en.txt"))})
+    return [files[k] for k in sorted(files)]
+
+
 def parse_logs():
-    events = []
-    for path in sorted(glob.glob(os.path.join(LOG_DIR, "log.*.en.txt"))):
-        strat = None
+    """Each fill is tagged with the strategy that placed the order: the log names the strategy instance in
+    'Enabling NinjaScript strategy NAME/ID' and writes 'strategy /ID submitting order' just before that order's
+    Submitted line. Fallback (older logs / no match): the strategy enabled last in that file."""
+    events, inst_name, order_strat = [], {}, {}
+    for path in log_files():
+        strat, pending = None, []
         with open(path, encoding="utf-8", errors="replace") as fh:
             for line in fh:
                 if len(line) < 24 or not line[:4].isdigit():
@@ -166,7 +210,25 @@ def parse_logs():
                 m = ENABLE_RE.search(line)
                 if m:
                     strat = m.group(1)
+                    inst_name[m.group(2)] = m.group(1)
                     continue
+                m = SUBMIT_RE.search(line)
+                if m:
+                    pending.append((line[:19], m.group(1)))
+                    continue
+                ms = STATE_RE.search(line)
+                if ms and (ms.group(3) in ENTRY_NAMES or ms.group(3) in EXIT_NAMES or ms.group(3) in MTP_EXIT_NAMES
+                           or ms.group(3) == "Entry" or ATM_EXIT_RE.match(ms.group(3))):
+                    lp, sp = float(ms.group(6)), float(ms.group(7))
+                    ORDER_LOG.append((datetime.strptime(line[:23], "%Y-%m-%d %H:%M:%S:%f"), ms.group(2), ms.group(5),
+                                      ms.group(1), ms.group(3), ms.group(4), lp if lp > 0 else sp))
+                if pending:
+                    m = SUBMITTED_RE.search(line)
+                    if m:
+                        when, sid = pending.pop(0)
+                        if line[:19] >= when and sid in inst_name:     # same second or later
+                            order_strat[m.group(1)] = inst_name[sid]
+                        continue
                 m = ORDER_RE.search(line)
                 if not m:
                     continue
@@ -174,11 +236,14 @@ def parse_logs():
                 mo = OCO_RE.search(line)
                 oco = mo.group(1) if mo else ""
                 atm_entry = name == "Entry" and oco.startswith(ATM_OCO)
-                if name not in ENTRY_NAMES and name not in EXIT_NAMES and not atm_entry and not ATM_EXIT_RE.match(name):
+                if (name not in ENTRY_NAMES and name not in EXIT_NAMES and name not in MTP_EXIT_NAMES and not atm_entry
+                        and not ATM_EXIT_RE.match(name)):
                     continue
                 ts = datetime.strptime(line[:23], "%Y-%m-%d %H:%M:%S:%f")
+                mg = GUID_RE.search(line)
+                own = order_strat.get(mg.group(1)) if mg else None
                 events.append(dict(ts=ts, acct=acct, name=name, inst=inst, action=action, lmt=float(lmt),
-                                   stp=float(stp), qty=int(filled), px=float(px), strat=strat or "", atm=atm_entry))
+                                   stp=float(stp), qty=int(filled), px=float(px), strat=own or strat or "", atm=atm_entry))
     events.sort(key=lambda e: e["ts"])
     return events
 
@@ -191,7 +256,7 @@ def _ticks_local(v):
 
 def first_log_day():
     days = [m.group(1) for m in (re.search(r"log\.(\d{8})\.", os.path.basename(p))
-                                 for p in glob.glob(os.path.join(LOG_DIR, "log.*.en.txt"))) if m]
+                                 for p in log_files()) if m]
     return datetime.strptime(min(days), "%Y%m%d") if days else None
 
 
@@ -267,7 +332,7 @@ def build_trades(events, news):
     for i, e in enumerate(events):
         if i in used:                              # already used as the exit of an earlier trade
             continue
-        hist = False
+        hist = multi = False
         if e["atm"]:
             st = ATM_STRAT
             is_long = e["action"] == "Buy"
@@ -282,7 +347,8 @@ def build_trades(events, news):
             if st is None:
                 continue
             is_long = e["name"] == "BuyStop"
-            exit_names = EXIT_NAMES
+            multi = st[0].endswith("MTP")
+            exit_names = MTP_EXIT_NAMES if multi else EXIT_NAMES
         else:
             continue
         exit_actions = {"Sell"} if is_long else {"Buy to cover", "Buy"}
@@ -303,10 +369,10 @@ def build_trades(events, news):
             elif (c["name"] not in exit_names) if exit_names is not None else (not ATM_EXIT_RE.match(c["name"])):
                 continue
             xs.append(c); used.add(j); got += c["qty"]
-            if (exit_names is not None and not hist) or got >= e["qty"]:
+            if (exit_names is not None and not hist and not multi) or got >= e["qty"]:
                 break
         x = None
-        if xs and ((exit_names is not None and not hist) or got >= e["qty"]):
+        if xs and ((exit_names is not None and not hist and not multi) or got >= e["qty"]):
             q = sum(c["qty"] for c in xs) or 1
             x = dict(px=round(sum(c["px"] * c["qty"] for c in xs) / q, 4), name="+".join(c["name"] for c in xs),
                      ts=xs[-1]["ts"], lmt=xs[0]["lmt"] if len(xs) == 1 else 0.0,
@@ -321,7 +387,8 @@ def build_trades(events, news):
                  strat=st[0], version=st[1], acct=e["acct"], paper=is_paper(e["acct"]), inst=e["inst"], root=root, pv=pv,
                  side="LONG" if is_long else "SHORT", qty=e["qty"], stop=e["stp"], entry=e["px"],
                  slip=round((e["px"] - e["stp"]) if is_long else (e["stp"] - e["px"]), 2),
-                 exit=None, xname=None, xtime=None, tpl=None, pts=None, usd=None, secs=None, result="OPEN")
+                 exit=None, xname=None, xtime=None, tpl=None, pts=None, usd=None, secs=None, result="OPEN",
+                 legs=None, etime=e["ts"].strftime("%H:%M:%S.%f")[:-3])
         if x:
             pts = (x["px"] - e["px"]) if is_long else (e["px"] - x["px"])
             t.update(exit=x["px"], xname=x["name"], xtime=x["ts"].strftime("%H:%M:%S"),
@@ -329,6 +396,8 @@ def build_trades(events, news):
                      pts=round(pts, 2), usd=round(pts * pv * e["qty"], 2),
                      secs=round((x["ts"] - e["ts"]).total_seconds(), 1),
                      result="WIN" if pts > 0 else ("LOSS" if pts < 0 else "BE"))
+            if len(xs) > 1:      # closed in parts: [name, price, contracts, time]
+                t["legs"] = [[c["name"], c["px"], c["qty"], c["ts"].strftime("%H:%M:%S.%f")[:-3]] for c in xs]
         trades.append(t)
     return trades
 
@@ -384,6 +453,10 @@ PAGE = r"""<!doctype html>
   tbody tr:nth-child(even) { background:var(--bg1); }
   td.math { white-space:normal; min-width:300px; }
   .scroll { overflow-x:auto; border:1px solid var(--border); }
+  .scroll.tall { max-height:calc(100vh - var(--fh, 200px) - 24px); overflow:auto; scroll-margin-top:calc(var(--fh, 200px) + 12px); }
+  .scroll.tall thead th { position:sticky; top:0; z-index:2; box-shadow:0 1px 0 var(--border); }
+  th.sk { cursor:pointer; user-select:none; } th.sk:hover { color:#fff; }
+  th.sk .ar { color:#fff; font-size:11px; margin-left:3px; }
   .tag { display:inline-block; padding:1px 8px; font-size:12px; font-weight:bold; border-radius:3px; }
   .tag.WIN { background:#14532d; color:#bbf7d0; } .tag.LOSS { background:#7f1d1d; color:#fecaca; }
   .tag.BE, .tag.OPEN { background:var(--bg3); color:var(--white); }
@@ -396,6 +469,15 @@ PAGE = r"""<!doctype html>
   .chip.act { background:#14365f; }
   .inote { font-weight:bold; color:var(--amber); }
   .tag.imp { background:#1e3a8a; color:#dbeafe; }
+  .tag.ch { background:#1e3a8a; color:#fff; cursor:pointer; }
+  tr.hasch { cursor:pointer; } tr.hasch:hover td { background:var(--bg3); }
+  #cbox { position:fixed; inset:0; background:rgba(0,0,0,.65); z-index:50; display:none; align-items:center; justify-content:center; }
+  #cbox .in { background:var(--bg1); border:2px solid var(--orange); border-radius:6px; padding:12px 14px; width:min(1150px,96vw); }
+  #cbox .hd { display:flex; gap:10px; align-items:center; flex-wrap:wrap; color:var(--white); font-weight:bold; font-size:15px; }
+  #cbox .hd .sp { flex:1; }
+  #cbox .mt { color:var(--white); font-size:13px; margin:6px 0 8px; line-height:1.5; }
+  #cbox .lg { color:var(--white); font-size:12px; margin-top:6px; }
+  #cplot { height:min(560px,62vh); }
   @media (max-width:640px) { .site-header, .container, footer { padding-left:16px; padding-right:16px; } .grid2 { grid-template-columns:1fr; }
                              .frow .lab { width:100%; } }
   /* PDF (print): ink-saving - white page, no accent fills; LIGHT_GREY bands + accent left bar / underline */
@@ -432,7 +514,7 @@ PAGE = r"""<!doctype html>
     .chart { background:#fff !important; border:1px solid #bbb; } .chart .axis { fill:#000 !important; } .chart .curve { stroke:#002b5c !important; }
     th { background:#f0f0f0 !important; color:#002b5c !important; } td { color:#000; border-bottom:1px solid #ddd; }
     tbody tr:nth-child(even) { background:#fafafa !important; }
-    .scroll { overflow:visible; border:none; } table { font-size:7.5pt; } tr { page-break-inside:avoid; }
+    .scroll, .scroll.tall { overflow:visible; border:none; max-height:none; } .scroll.tall thead th { position:static; } th.sk .ar { display:none; } table { font-size:7.5pt; } tr { page-break-inside:avoid; }
     .tag { border:1px solid #888; background:#fff !important; color:#000 !important; }
     .empty { background:#fff !important; color:#000 !important; border:1px dashed #999 !important; padding:8px; }
     li { color:#000; }
@@ -459,6 +541,7 @@ PAGE = r"""<!doctype html>
   </div>
   <div class="mandate">One-Shot-One-Kill straddle: a few seconds before the start time a Buy Stop and a Sell Stop go in around the price (PAD),
   linked OCO; the first move fills one side and the exit orders go in (No SL: Take Profit only; With SL: Take Profit + Stop Loss;
+  MTP: the contracts split over TP1-3, each leg with its own TP (+ SL in With SL MTP), every leg shown with its math;
   ATM Entry: the OSOK ATM window's BRACKET trades - its ATM template or TP1-3 / SL1-3, several exits shown as an average exit price).
   Times are the PC's (Pacific). Built from NinjaTrader's own log files - double-click <b>make_stats.bat</b> after each session.
   Click the filters above: every number below recalculates.</div>
@@ -470,9 +553,9 @@ PAGE = r"""<!doctype html>
   <div class="grid2"><div id="byAcct"></div><div id="byAcctName"></div></div>
   <div class="grid2"><div id="byVer"></div><div></div></div>
   <h3>Every trade, with the math</h3>
-  <div class="scroll"><table><thead><tr><th>#</th><th class="l">Date</th><th class="l">OSOK Time</th><th class="l">News</th><th>Entry fill (PT)</th>
-    <th>vs start</th><th class="l">Strategy</th><th class="l">Side</th><th>Stop</th><th>Fill</th><th>Slip</th><th>Exit</th>
-    <th class="l">Result math</th><th>Result</th><th class="l">Account</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <div class="scroll tall"><table><thead id="rowhead"><tr><th class="sk" data-k="n">#</th><th class="l sk" data-k="date">Date</th><th class="l sk" data-k="session">OSOK Time</th><th class="l sk" data-k="news">News</th><th class="sk" data-k="time">Entry fill (PT)</th>
+    <th class="sk" data-k="vs">vs start</th><th class="l sk" data-k="version">Strategy</th><th class="l sk" data-k="side">Side</th><th class="sk" data-k="stop">Stop</th><th class="sk" data-k="entry">Fill</th><th class="sk" data-k="slip">Slip</th><th class="sk" data-k="exit">Exit</th>
+    <th class="l sk" data-k="pts">Result math</th><th class="sk" data-k="usd">Result</th><th class="l sk" data-k="acct">Account</th></tr></thead><tbody id="rows"></tbody></table></div>
   <h2>Read this before trusting the numbers</h2>
   <ul id="caveats"></ul>
 </main>
@@ -481,6 +564,14 @@ PAGE = r"""<!doctype html>
   <span class="verse">John 3:16 | 1 John 3:16 | Matt 6:33 | Jer 33:3 | Prov 3:5-6 | Prov 27:17</span><br>
   &copy; 2026 Jachbit. All rights reserved. May not be copied or shared without express written consent of the publisher. linktr.ee/jachbit
 </footer>
+<div id="cbox" class="noprint"><div class="in">
+  <div class="hd"><span id="cttl"></span><span class="sp"></span>
+    <button class="chip" id="cb1m">1 min</button><button class="chip" id="cb1s">1 sec</button><button class="chip act" id="cbx">Close (Esc)</button></div>
+  <div class="mt" id="cmath"></div>
+  <div id="cplot"></div>
+  <div class="lg" id="cleg"></div>
+</div></div>
+<!--CHART-LIB-->
 <script>
 const LOGDATA = __DATA__;
 const IMPORT_KEY = "focus_osok_stats_imported_v1__" + "__COPYKEY__";
@@ -506,7 +597,7 @@ function drawFilters() {
   const sessions = distinct("session").sort((a, b) => {
     const ia = SESSION_ORDER.indexOf(a), ib = SESSION_ORDER.indexOf(b);
     return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.localeCompare(b); });
-  const strats = ["No SL", "With SL", "ATM Entry", "OSOK history"].filter(s => DATA.some(t => t.strat === s) || s === "No SL" || s === "With SL");
+  const strats = ["No SL", "With SL", "No SL MTP", "With SL MTP", "ATM Entry", "OSOK history"].filter(s => DATA.some(t => t.strat === s) || s === "No SL" || s === "With SL");
   const news = distinct("news").sort();
   const dates = DATA.map(t => t.date).sort();
   // one chip per account after Paper / Live: paper accounts first, then live, natural order (Paper 2 before Paper 10)
@@ -600,19 +691,61 @@ function breakdown(ts, key, title, label) {
     `</tbody></table>`;
 }
 
+// closed in parts: each leg's points x contracts, summed, x $/pt  (entry = average fill price)
+function legMath(t) {
+  const sg = t.side === "LONG" ? 1 : -1;
+  let tot = 0;
+  const parts = t.legs.map(l => { const p = Math.round(sg * (l[1] - t.entry) * 100) / 100; tot += p * l[2];
+    return `${l[0]} ${num(l[1])} = ${p >= 0 ? "+" : ""}${num(p)} x ${l[2]}`; });
+  return `entry ${num(t.entry)}: ${parts.join(" + ")} = ${num(tot)} pts x $${num(t.pv)} = ${money(t.usd)}`;
+}
+
+// Trade table sort: click a column title; click again to flip. Default = newest first.
+let SORT = { k: "date", dir: -1 };
+function sortVal(t, k) {
+  if (k === "n") return t._n;
+  if (k === "date") return t.date + " " + t.time;
+  const v = t[k];
+  return v == null ? null : v;
+}
+function sortRows(ts) {
+  return ts.map((t, i) => (t._n = i + 1, t)).slice().sort((a, b) => {
+    const x = sortVal(a, SORT.k), y = sortVal(b, SORT.k);
+    if (x === y) return (b._n - a._n);
+    if (x === null || x === "") return 1;
+    if (y === null || y === "") return -1;
+    const c = (typeof x === "number" && typeof y === "number") ? x - y : String(x).localeCompare(String(y));
+    return c * SORT.dir;
+  });
+}
+// The trade box fills the screen below the sticky filter bar, so its frozen titles stay in view
+function sizeTradeBox() {
+  const f = document.querySelector(".filters");
+  if (f) document.documentElement.style.setProperty("--fh", f.offsetHeight + "px");
+}
+window.addEventListener("resize", sizeTradeBox);
+function drawSortHead() {
+  sizeTradeBox();
+  document.querySelectorAll("#rowhead th.sk").forEach(th => {
+    const ar = th.querySelector(".ar"); if (ar) ar.remove();
+    if (th.dataset.k === SORT.k) th.insertAdjacentHTML("beforeend", `<span class="ar">${SORT.dir < 0 ? "&#9660;" : "&#9650;"}</span>`);
+    th.onclick = () => { SORT = SORT.k === th.dataset.k ? { k: SORT.k, dir: -SORT.dir } : { k: th.dataset.k, dir: th.dataset.k === "date" || th.dataset.k === "n" ? -1 : 1 }; render(); };
+  });
+}
 function rows(ts) {
   if (!ts.length) return `<tr><td colspan="15" class="l">No trades for these filters.</td></tr>`;
-  return ts.map((t, i) => {
+  return sortRows(ts).map(t => { const i = t._n - 1;
     let math = "still open (no exit fill found yet)";
     if (t.result !== "OPEN") {
       const [a, b] = t.side === "LONG" ? [t.exit, t.entry] : [t.entry, t.exit];
-      math = `${num(a)} - ${num(b)} = ${num(t.pts)} pts x $${num(t.pv)} x ${t.qty} = ${money(t.usd)} (${t.xname})`;
+      math = t.legs ? legMath(t) : `${num(a)} - ${num(b)} = ${num(t.pts)} pts x $${num(t.pv)} x ${t.qty} = ${money(t.usd)} (${t.xname})`;
       if (t.tpl && Math.abs(t.exit - t.tpl) > 1e-9) math += ` - TP limit ${num(t.tpl)}, filled better`;
     }
-    return `<tr><td>${i+1}</td><td class="l">${t.date} ${t.dow}</td><td class="l">${esc(t.session)}</td><td class="l">${t.news ? `<span class="tag news">${esc(t.news)}</span>` : ""}</td>
+    const ch = t.ch && window.LightweightCharts;
+    return `<tr${ch ? ` class="hasch" data-i="${i}" title="Click for the chart"` : ""}><td>${i+1}</td><td class="l">${t.date} ${t.dow}</td><td class="l">${esc(t.session)}</td><td class="l">${t.news ? `<span class="tag news">${esc(t.news)}</span>` : ""}</td>
       <td>${t.time}</td><td class="${t.vs < 0 ? "warn" : ""}">${(t.vs > 0 ? "+" : "") + t.vs.toFixed(1)} s</td><td class="l">${esc(t.version)}</td><td class="l">${t.side}</td>
       <td>${num(t.stop)}</td><td>${num(t.entry)}</td><td>${num(t.slip)}</td><td>${num(t.exit)}</td><td class="l math">${esc(math)}</td>
-      <td><span class="tag ${t.result}">${t.result}</span>${t.imported ? ' <span class="tag imp">imported</span>' : ""}</td><td class="l">${esc(t.acct)}</td></tr>`; }).join("");
+      <td><span class="tag ${t.result}">${t.result}</span>${t.imported ? ' <span class="tag imp">imported</span>' : ""}${ch ? ' <span class="tag ch noprint">chart</span>' : ""}</td><td class="l">${esc(t.acct)}</td></tr>`; }).join("");
 }
 
 function caveats(ts, s) {
@@ -625,6 +758,7 @@ function caveats(ts, s) {
   if (ts.some(t => t.date === "2026-11-08")) items.push(`<b>11/08 both sides filled</b> (No SL v1.0 / V6): the Buy Stop and the Sell Stop both filled within 0.1 s - the old version's OCO did not hold in that spike. Both reached their TP.`);
   if (ts.some(t => t.pts && Math.abs(t.pts) >= 15.5 && Math.abs(t.pts) <= 16.5)) items.push(`<b>The target was not always 8 pts</b> (e.g. 11/17 18:00 used 16). Compare like with like.`);
   if (ts.some(t => t.strat === "OSOK history")) items.push(`<b>OSOK history</b> = BuyStop / SellStop trades from NinjaTrader's own database, before the first day in the log folder. The database does not record which OSOK strategy (No SL / With SL, old or new version) placed them, so they have their own chip; the trades from the log files keep their exact strategy.`);
+  if (ts.some(t => /MTP$/.test(t.strat))) items.push(`<b>MTP (Multi TP)</b> = OSOK_AutoStopOrder_OCO_NoSL_MTP / _WithSL_MTP: the contracts are split over TP1-3, each with its own SL (With SL MTP), and the stops can move to breakeven after a TP. The row shows every leg: its exit price, its points x contracts, then the total.`);
   if (ts.some(t => t.strat === "ATM Entry")) items.push(`<b>ATM Entry</b> = trades from the OSOK ATM Level Entry window in BRACKET mode (Timer, Pick, typed level or MKT). Its LONG / SHORT single entries and manual Chart Trader trades are not counted: they are not OSOK straddles. A trade closed in parts (TP1-3 / SL1-3 / FLATTEN) shows the average exit price of all its contracts.`);
   items.push(`<b>Gross, before commissions</b>, at the instrument's $ per point (MNQ $2).`);
   items.push(`<b>Sample size:</b> ${s.n} trade(s) over ${s.days} session(s) for these filters - a start, not proof.`);
@@ -638,6 +772,7 @@ const CSV_COLS = ["date","dow","time","session","start","vs","news","strat","ver
 const CSV_NUM = new Set(["vs","pv","qty","stop","entry","slip","exit","tpl","pts","usd","secs"]);
 function mathOf(t) {
   if (t.result === "OPEN" || t.exit == null) return "open";
+  if (t.legs) return legMath(t);
   const a = t.side === "LONG" ? t.exit : t.entry, b = t.side === "LONG" ? t.entry : t.exit;
   return `${a} - ${b} = ${t.pts} pts x $${t.pv} x ${t.qty} = ${t.usd}`;
 }
@@ -747,6 +882,8 @@ function render() {
   document.getElementById("byAcctName").innerHTML = breakdown(ts, "acct", "By account", "Account");
   document.getElementById("byVer").innerHTML = breakdown(ts, "version", "By version", "Version");
   document.getElementById("rows").innerHTML = rows(ts);
+  drawSortHead();
+  document.querySelectorAll("#rows tr.hasch").forEach(r => r.onclick = () => openChart(ts[+r.dataset.i]));
   document.getElementById("caveats").innerHTML = caveats(ts, s);
 }
 
@@ -757,6 +894,69 @@ try {
 
 rebuildData();
 wireTools();
+/* Trade chart (local copy only): candles from the FOCUS-FUTURES-EDGE bar cache, price lines from the NT8 log.
+   Times are the PC's (Pacific) wall clock. Price-line names sit right of the candles in the empty right margin. */
+let CH = null, CT = null, CRES = "m1";
+const LVC = { bracket:"#e8e8e8", tp:"#22c55e", sl:"#ef4444", move:"#fbbf24" };
+function pt(date, hms) { const [y,m,d] = date.split("-").map(Number), [h,mi,s] = hms.split(":"); return Date.UTC(y, m-1, d, +h, +mi, Math.floor(+s)) / 1000; }
+function closeChart() { if (CH) { CH.remove(); CH = null; } document.getElementById("cbox").style.display = "none"; }
+function openChart(t) {
+  CT = t; CRES = t.ch.m1 ? "m1" : "s1";
+  document.getElementById("cbox").style.display = "flex";
+  document.getElementById("cttl").textContent = `${t.date} ${t.dow} · ${t.session}${t.news ? " · " + t.news : ""} · ${t.version} · ${t.side} ${t.qty} ${t.inst} · ${t.acct}`;
+  const [a, b] = t.side === "LONG" ? [t.exit, t.entry] : [t.entry, t.exit];
+  document.getElementById("cmath").textContent = t.result === "OPEN" ? "still open" :
+    "Result: " + (t.legs ? legMath(t) : `${num(a)} - ${num(b)} = ${num(t.pts)} pts x $${num(t.pv)} x ${t.qty} = ${money(t.usd)} (${t.xname})`) +
+    `  |  entry stop ${num(t.stop)}, filled ${num(t.entry)} = slip ${num(t.slip)} pts at ${t.time} PT`;
+  drawChart();
+}
+function drawChart() {
+  const t = CT, bars = t.ch[CRES];
+  document.getElementById("cb1m").style.display = t.ch.m1 ? "" : "none";
+  document.getElementById("cb1s").style.display = t.ch.s1 ? "" : "none";
+  document.getElementById("cb1m").classList.toggle("on", CRES === "m1");
+  document.getElementById("cb1s").classList.toggle("on", CRES === "s1");
+  if (CH) { CH.remove(); CH = null; }
+  const el = document.getElementById("cplot");
+  CH = LightweightCharts.createChart(el, { autoSize: true,
+    layout: { background: { color: "#0a1628" }, textColor: "#e8e8e8", fontSize: 13 },
+    grid: { vertLines: { color: "#1d2f52" }, horzLines: { color: "#1d2f52" } },
+    rightPriceScale: { borderColor: "#2a3f62" },
+    timeScale: { borderColor: "#2a3f62", timeVisible: true, secondsVisible: CRES === "s1", rightOffset: 18 },
+    crosshair: { mode: 0 } });
+  const cs = CH.addCandlestickSeries({ upColor:"#22c55e", downColor:"#ef4444", borderVisible:false, wickUpColor:"#22c55e", wickDownColor:"#ef4444", priceFormat:{ type:"price", precision:2, minMove:0.25 } });
+  cs.setData(bars.map(r => ({ time: r[0], open: r[1], high: r[2], low: r[3], close: r[4] })));
+  const res = CRES === "m1" ? 60 : 1, snap = s => s - (s % res);
+  const lines = (t.lv || []).slice();
+  if (!lines.some(l => l[2] === "bracket")) lines.push([(t.side === "LONG" ? "Buy" : "Sell") + " Stop", t.stop, "bracket", t.time]);
+  lines.push(["Fill " + num(t.entry), t.entry, "fill", t.time]);
+  lines.forEach(l => cs.createPriceLine({ price: l[1], color: l[2] === "fill" ? "#3b82f6" : LVC[l[2]], lineWidth: l[2] === "fill" || l[2] === "move" ? 2 : 1,
+    lineStyle: l[2] === "bracket" ? 1 : l[2] === "fill" ? 0 : 2, axisLabelVisible: true, title: l[2] === "fill" ? l[0] : l[0] + " " + num(l[1]) }));
+  const exitUp = t.side === "SHORT";               // a short is closed with buys
+  const mk = [{ time: snap(pt(t.date, t.time)), position: t.side === "LONG" ? "belowBar" : "aboveBar", color: "#3b82f6",
+                shape: t.side === "LONG" ? "arrowUp" : "arrowDown", text: (t.side === "LONG" ? "BUY " : "SELL ") + t.qty }];
+  const xs = t.legs ? t.legs.map(l => [l[0], l[1], l[2], l[3]]) : (t.xtime ? [[t.xname, t.exit, t.qty, t.xtime]] : []);
+  const grp = {};
+  xs.forEach(x => { let s = pt(t.date, x[3]); if (s < pt(t.date, t.time)) s += 86400; const k = snap(s);
+    (grp[k] = grp[k] || []).push(x); });
+  Object.keys(grp).forEach(k => { const g = grp[k], win = g.some(x => /^(TP|Target|TakeProfit)/.test(x[0]));
+    mk.push({ time: +k, position: exitUp ? "belowBar" : "aboveBar", color: win ? "#22c55e" : "#fbbf24",
+      shape: exitUp ? "arrowUp" : "arrowDown", text: g.map(x => x[0]).join("+") }); });
+  mk.sort((p, q) => p.time - q.time);
+  cs.setMarkers(mk);
+  CH.timeScale().fitContent();
+  const moves = (t.lv || []).filter(l => l[2] === "move").map(l => `${l[0]} to ${num(l[1])} at ${l[3]}`);
+  document.getElementById("cleg").innerHTML = `${CRES === "m1" ? "1-minute" : "1-second"} bars, PC time (PT) &middot; white dotted = bracket stops &middot; blue = fill &middot; green dashed = TP &middot; red dashed = SL &middot; amber = stop moved` +
+    (moves.length ? ` &middot; <b>${esc(moves.join(", "))}</b>` : "") +
+    (CRES === "m1" ? " &middot; a whole OSOK can sit inside one 1-min candle: the markers show every exit, not their order" : "") +
+    ` &middot; bars: ${esc(t.ch.src)}${CRES === "s1" ? " (1-sec news window)" : ""}`;
+}
+document.getElementById("cbx").onclick = closeChart;
+document.getElementById("cbox").onclick = e => { if (e.target.id === "cbox") closeChart(); };
+document.getElementById("cb1m").onclick = () => { CRES = "m1"; drawChart(); };
+document.getElementById("cb1s").onclick = () => { CRES = "s1"; drawChart(); };
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeChart(); });
+
 drawFilters();
 render();
 </script>
@@ -836,10 +1036,155 @@ def aliases_for(trades):
     return al, kinds
 
 
+def _trade_times(t):
+    ets = datetime.strptime(t["date"] + " " + t["time"], "%Y-%m-%d %H:%M:%S.%f")
+    if t.get("legs"):
+        xt = t["legs"][-1][3]
+    elif t.get("xtime"):
+        xt = t["xtime"] + ".000"
+    else:
+        return ets, None
+    xts = datetime.strptime(t["date"] + " " + xt, "%Y-%m-%d %H:%M:%S.%f")
+    if xts < ets:                        # closed after midnight
+        xts += timedelta(days=1)
+    return ets, xts
+
+
+def _short_names(names):
+    """['SL2', 'SL3'] -> 'SL2/3'"""
+    m = [re.match(r"^([A-Za-z]+)(\d*)$", n) for n in names]
+    if all(m) and len({x.group(1) for x in m}) == 1 and all(x.group(2) for x in m):
+        return m[0].group(1) + "/".join(x.group(2) for x in m)
+    return "/".join(names)
+
+
+def trade_levels(t, by_key):
+    """Price lines for one trade from the log: the bracket's two stops at the fill, each exit order's first price,
+    and every later move of it (e.g. the stops to breakeven) -> [[label, price, kind, time]]"""
+    import bisect
+    ets, xts = _trade_times(t)
+    recs = by_key.get((t["acct"], t["inst"]))
+    if not recs:
+        return []
+    end = (xts or ets + timedelta(hours=8)) + timedelta(seconds=1)
+    tss = [r[0] for r in recs]
+    orders = {}
+    for r in recs[bisect.bisect_left(tss, ets - timedelta(seconds=120)):bisect.bisect_right(tss, end)]:
+        o = orders.setdefault(r[3], dict(name=r[4], first=r[0], hist=[]))
+        if r[6] > 0 and (not o["hist"] or o["hist"][-1][1] != r[6]):
+            o["hist"].append((r[0], r[6]))
+    lv = {}
+
+    def add(label, price, kind, when):
+        k = (round(price, 4), kind)
+        if k in lv:
+            lv[k][0].append(label)
+        else:
+            lv[k] = [[label], price, kind, when.strftime("%H:%M:%S.%f")[:-3]]
+    for o in orders.values():
+        nm, h = o["name"], o["hist"]
+        if not h:
+            continue
+        if nm in ENTRY_NAMES or nm == "Entry":
+            if o["first"] > ets:
+                continue
+            at = [p for ts_, p in h if ts_ <= ets + timedelta(milliseconds=50)] or [h[0][1]]
+            add(nm.replace("Stop", " Stop") if nm != "Entry" else "Entry", at[-1], "bracket", ets)
+        elif o["first"] >= ets - timedelta(seconds=1):
+            kind = "tp" if re.match(r"^(TP|Target|TakeProfit)", nm) else "sl"
+            add(nm, h[0][1], kind, h[0][0])
+            for ts_, p in h[1:]:
+                add(nm, p, "move", ts_)
+    out = []
+    for names, price, kind, when in sorted(lv.values(), key=lambda v: -v[1]):
+        label = _short_names(sorted(set(names)))
+        out.append([label + (" moved" if kind == "move" else ""), price, kind, when])
+    return out
+
+
+def _to_pt_secs(ser):
+    """tz-aware bar times -> PC (Pacific) wall clock as epoch seconds (the chart shows them as they are)"""
+    import pandas as pd
+    pt = ser.dt.tz_convert("America/Los_Angeles").dt.tz_localize(None)
+    return ((pt - pd.Timestamp(1970, 1, 1)).dt.total_seconds()).round().astype("int64").to_numpy()
+
+
+def attach_charts(trades):
+    """Adds ch (bars) + lv (price lines) to a COPY of each trade for the local page. Returns (trades, note)."""
+    try:
+        import numpy as np
+        import pandas as pd
+    except ImportError:
+        return trades, "no charts: pandas is not installed"
+    if not os.path.isdir(EDGE_CACHE):
+        return trades, "no charts: " + EDGE_CACHE + " not found"
+    by_key = {}
+    for r in sorted(ORDER_LOG, key=lambda r: r[0]):
+        by_key.setdefault((r[1], r[2]), []).append(r)
+    frames = {}
+
+    def load(tk):
+        if tk not in frames:
+            f1, fs = (os.path.join(EDGE_CACHE, tk + "_1m.parquet"), os.path.join(EDGE_CACHE, tk + "_1s_news.parquet"))
+            m1 = s1 = None
+            if os.path.exists(f1):
+                d = pd.read_parquet(f1, columns=["et", "symbol", "open", "high", "low", "close"])
+                d = d.sort_values("et")
+                m1 = (_to_pt_secs(d["et"]), d["symbol"].to_numpy(), d[["open", "high", "low", "close"]].to_numpy())
+            if os.path.exists(fs):
+                d = pd.read_parquet(fs, columns=["ts", "open", "high", "low", "close"]).sort_values("ts")
+                s1 = (_to_pt_secs(d["ts"]), None, d[["open", "high", "low", "close"]].to_numpy())
+            frames[tk] = (m1, s1)
+        return frames[tk]
+
+    def cut(fr, a, b, code=None):
+        if fr is None:
+            return None
+        ts, sym, ohlc = fr
+        i, j = np.searchsorted(ts, a), np.searchsorted(ts, b, side="right")
+        if j <= i:
+            return None
+        idx = np.arange(i, j)
+        if code and sym is not None:
+            same = [k for k in idx if str(sym[k]).endswith(code)]
+            if not same:
+                return None              # bars of another contract only: a chart would be off by the roll spread
+            idx = same
+        return [[int(ts[k])] + [float(x) for x in ohlc[k]] for k in idx]
+
+    out, n1, ns = [], 0, 0
+    epoch = datetime(1970, 1, 1)
+    for t in trades:
+        t = dict(t)
+        tk = CHART_FILES.get(t["root"])
+        if tk:
+            ets, xts = _trade_times(t)
+            m = re.search(r"(\d{2})-(\d{2})$", t["inst"])
+            code = (MONTH_CODE[int(m.group(1)) - 1] + m.group(2)[-1]) if m else None
+            e = int((ets - epoch).total_seconds())
+            x = int(((xts or ets) - epoch).total_seconds())
+            a, b = e - CHART_BEFORE_MIN * 60, min(x + CHART_AFTER_MIN * 60, e + CHART_MAX_MIN * 60)
+            m1f, s1f = load(tk)
+            m1 = cut(m1f, a - a % 60, b, code)
+            s1 = cut(s1f, e - 150, min(x + 120, e + 330))
+            if m1 or s1:
+                t["ch"] = dict(m1=m1, s1=s1, src="{} {} (FOCUS-FUTURES-EDGE cache)".format(t["root"], tk))
+                n1 += bool(m1)
+                ns += bool(s1)
+            t["lv"] = trade_levels(t, by_key)
+        out.append(t)
+    return out, "charts: {} trades with 1-min bars, {} with 1-sec news bars".format(n1, ns)
+
+
 def write_page(path, trades, built, copynote, copykey):
     page = (PAGE.replace("__DATA__", json.dumps(trades, default=str)).replace("__BUILT__", built)
                 .replace("__COPYNOTE__", copynote).replace("__COPYKEY__", copykey)
                 .replace("__SESSION_ORDER__", json.dumps(list(dict.fromkeys(lbl for _, lbl in SESSIONS)) + ["Other times"])))
+    lib = ""
+    if copykey == "local" and os.path.exists(CHART_LIB):      # chart library: local copy only
+        with open(CHART_LIB, encoding="utf-8") as fh:
+            lib = "<script>\n" + fh.read() + "\n</script>"
+    page = page.replace("<!--CHART-LIB-->", lib, 1)
     with open(path, "w", encoding="utf-8") as fh:
         fh.write(page)
 
@@ -850,6 +1195,9 @@ def build():
     global SESSIONS
     SESSIONS = load_times()
     news = load_news()
+    copied = archive_logs()
+    print("Log archive: {} file(s) copied, {} log files in local\\nt8_logs".format(
+        copied, len(glob.glob(os.path.join(LOG_ARCHIVE, "log.*.en.txt")))))
     log_events = parse_logs()
     cutoff = first_log_day()
     db_events = parse_db(cutoff)
@@ -865,8 +1213,10 @@ def build():
         if tr["acct"] in kinds:
             tr["paper"] = kinds[tr["acct"]] == "paper"
 
-    # 1. local copy - real account names
-    write_page(LOCAL_OUT, trades, built, "local copy (real account names)", "local")
+    # 1. local copy - real account names + trade charts (never uploaded)
+    local_trades, chart_note = attach_charts(trades)
+    write_page(LOCAL_OUT, local_trades, built, "local copy (real account names)", "local")
+    print("Local charts:", chart_note)
 
     # 2. GitHub copy - account names masked
     masked = [dict(t, acct=al[t["acct"]]) for t in trades]
@@ -883,8 +1233,9 @@ def build():
     closed = [t for t in trades if t["result"] != "OPEN"]
     print("Local page :", LOCAL_OUT)
     print("GitHub page:", DOCS_OUT, "(masked)" if not leaked else "!!! REAL ACCOUNT NAMES FOUND: " + ", ".join(sorted(set(leaked))))
-    print("Trades: {} ({} closed) | No SL {} | With SL {} | ATM Entry {} | paper {} | live {}".format(
+    print("Trades: {} ({} closed) | No SL {} | With SL {} | MTP {} | ATM Entry {} | paper {} | live {}".format(
         len(trades), len(closed), sum(t["strat"] == "No SL" for t in trades), sum(t["strat"] == "With SL" for t in trades),
+        sum(t["strat"].endswith("MTP") for t in trades),
         sum(t["strat"] == "ATM Entry" for t in trades),
         sum(t["paper"] for t in trades), sum(not t["paper"] for t in trades)))
     print("OSOK times:", ", ".join("{} {}".format(h, l) for h, l in SESSIONS))

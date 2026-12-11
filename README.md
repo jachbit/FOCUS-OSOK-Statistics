@@ -41,9 +41,31 @@ The data comes from NinjaTrader's own log files (`Documents\NinjaTrader 8\log\lo
 | Strategy | Entry in the log | Exit in the log |
 |---|---|---|
 | No SL / With SL | BuyStop / SellStop fills from `OSOK_AutoStopOrder_OCO_NoSL` / `_WithSL` (and the older `AutoStopOrderOCOGV6_NoSL` / `GV7_WithSL`) | the next TakeProfit / StopLoss / StopLossMkt fill |
+| No SL MTP / With SL MTP | BuyStop / SellStop fills from `OSOK_AutoStopOrder_OCO_NoSL_MTP` / `_WithSL_MTP` | TP1-3 / SL1-3 / StopLossMkt fills until every contract is closed; the row shows every leg with its math |
 | ATM Entry | `Entry` fills whose OCO starts with `OSOKATM_` - the BRACKET trades of the `OSOK_ATM_Level_Entry` window | Target1-3 / Stop / Stop1-3 / StopMkt / Close fills until the position is closed (average exit price) |
 
 Exits are matched on the same account and instrument. Manual Chart Trader trades are never counted.
+Each fill is tagged with the strategy that placed the order (the log's `strategy '/ID' submitting order` line, matched
+to the `Enabling NinjaScript strategy NAME/ID` line), so two OSOK strategies running on the same day are kept apart.
+
+### Trade charts (local copy only)
+
+`local\OSOK_Stats.html` has a **chart** tag on each trade: click the row for its chart (Esc closes).
+- Candles: 1-minute bars of the traded contract (MNQ / MES) from 15 min before the entry to 20 min after the exit,
+  and 1-second bars on news days (8:28-8:35 ET). They are read from `FOCUS-FUTURES-EDGE\data\cache`
+  (`NQ_1m.parquet`, `ES_1m.parquet`, `*_1s_news.parquet`) - so a trade gets its chart once Futures Edge has
+  that day's bars (its daily update).
+- Price lines from the NT8 log: both bracket stops at the fill, the fill, every TP / SL, and each stop move
+  (e.g. `SL2/3 moved` to breakeven). Names sit in the empty right margin, never on the candles.
+- Markers: the entry and every exit. A whole OSOK can fit in one 1-minute candle - switch to 1 sec where there is one.
+- The bars are licensed market data (Databento / Tastytrade): they and the chart library (`vendor\`, TradingView
+  Lightweight Charts, Apache 2.0) go into the local copy only. `docs\` never contains them.
+
+**Log archive:** NinjaTrader deletes its log files after a few weeks. Every build first copies them into
+`local\nt8_logs\` (new or grown files only, nothing there is ever deleted; `local\` is never uploaded because the
+logs carry real account names) and reads the archive together with the live log folder. So a trade keeps its exact
+strategy (No SL / With SL / MTP / ATM) after NinjaTrader has removed its log. The archive started on 2026-12-10 with the
+logs from 2026-11-17 on; the days before that were already gone and stay **OSOK history** (from the database below).
 
 **History before the log folder:** NinjaTrader keeps only recent log files, but its own database
 (`Documents\NinjaTrader 8\db\NinjaTrader.sqlite`) keeps every order and fill. For the days before the first log
