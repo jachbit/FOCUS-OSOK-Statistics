@@ -1,0 +1,65 @@
+# OSOK strategy versions over time - written by make_versions.py from NT8-OSOK\backups (deploy copies).
+# <class> <version> until <date> <time>  = that version was in NinjaTrader until then (PC time).
+# 'until now' = the version in NinjaTrader's Strategies folder today. Used for trades with no 'OSOK VERSION' line in the log;
+# the page marks those versions with '?' (estimate).
+OSOK_AutoStopOrder_OCO_NoSL 1.1 until 2026-11-13 04:53:13
+OSOK_AutoStopOrder_OCO_NoSL 1.2 until 2026-11-13 05:04:31
+OSOK_AutoStopOrder_OCO_NoSL 1.3 until 2026-11-13 06:42:09
+OSOK_AutoStopOrder_OCO_NoSL 1.4 until 2026-11-17 18:59:18
+OSOK_AutoStopOrder_OCO_NoSL 1.5 until 2026-11-19 09:59:25
+OSOK_AutoStopOrder_OCO_NoSL 1.6 until 2026-11-30 15:14:37
+OSOK_AutoStopOrder_OCO_NoSL 1.7 until 2026-12-04 05:06:10
+OSOK_AutoStopOrder_OCO_NoSL 1.8 until 2026-12-04 05:40:24
+OSOK_AutoStopOrder_OCO_NoSL 1.9 until 2026-12-10 06:44:13
+OSOK_AutoStopOrder_OCO_NoSL 1.9 until now
+OSOK_AutoStopOrder_OCO_WithSL 1.4 until 2026-11-13 06:58:41
+OSOK_AutoStopOrder_OCO_WithSL 1.5 until 2026-11-17 18:59:18
+OSOK_AutoStopOrder_OCO_WithSL 1.6 until 2026-11-19 09:59:25
+OSOK_AutoStopOrder_OCO_WithSL 1.7 until 2026-11-30 15:14:37
+OSOK_AutoStopOrder_OCO_WithSL 1.8 until 2026-12-04 05:06:10
+OSOK_AutoStopOrder_OCO_WithSL 1.9 until 2026-12-04 05:40:24
+OSOK_AutoStopOrder_OCO_WithSL 1.10 until 2026-12-10 06:44:13
+OSOK_AutoStopOrder_OCO_WithSL 1.10 until now
+OSOK_AutoStopOrder_OCO_NoSL_MTP 1.0 until 2026-12-10 06:44:13
+OSOK_AutoStopOrder_OCO_NoSL_MTP 1.0 until now
+OSOK_AutoStopOrder_OCO_WithSL_MTP 1.1 until 2026-12-10 05:49:52
+OSOK_AutoStopOrder_OCO_WithSL_MTP 1.2 until 2026-12-10 06:40:56
+OSOK_AutoStopOrder_OCO_WithSL_MTP 1.3 until 2026-12-10 06:44:13
+OSOK_AutoStopOrder_OCO_WithSL_MTP 1.3 until now
+OSOK_ATM_Level_Entry 1.0 until 2026-11-17 18:50:11
+OSOK_ATM_Level_Entry 1.1 until 2026-11-17 18:54:43
+OSOK_ATM_Level_Entry 1.2 until 2026-11-17 18:59:18
+OSOK_ATM_Level_Entry 1.3 until 2026-11-17 19:05:32
+OSOK_ATM_Level_Entry 1.4 until 2026-11-17 19:07:16
+OSOK_ATM_Level_Entry 1.5 until 2026-11-17 19:18:52
+OSOK_ATM_Level_Entry 1.6 until 2026-11-17 19:28:25
+OSOK_ATM_Level_Entry 1.7 until 2026-11-17 19:44:40
+OSOK_ATM_Level_Entry 1.8 until 2026-11-19 09:59:25
+OSOK_ATM_Level_Entry 1.9 until 2026-11-19 10:04:36
+OSOK_ATM_Level_Entry 1.10 until 2026-11-19 10:09:31
+OSOK_ATM_Level_Entry 1.11 until 2026-11-19 10:13:22
+OSOK_ATM_Level_Entry 1.12 until 2026-11-19 10:19:28
+OSOK_ATM_Level_Entry 1.13 until 2026-11-19 10:26:21
+OSOK_ATM_Level_Entry 1.14 until 2026-11-19 10:41:13
+OSOK_ATM_Level_Entry 1.15 until 2026-11-19 18:58:08
+OSOK_ATM_Level_Entry 1.16 until 2026-11-19 19:09:15
+OSOK_ATM_Level_Entry 1.17 until 2026-11-19 19:23:51
+OSOK_ATM_Level_Entry 1.18 until 2026-11-19 19:42:51
+OSOK_ATM_Level_Entry 1.19 until 2026-11-19 19:59:01
+OSOK_ATM_Level_Entry 1.20 until 2026-11-19 20:07:09
+OSOK_ATM_Level_Entry 1.21 until 2026-11-19 20:16:54
+OSOK_ATM_Level_Entry 1.22 until 2026-11-19 20:32:21
+OSOK_ATM_Level_Entry 1.23 until 2026-11-19 20:48:32
+OSOK_ATM_Level_Entry 1.24 until 2026-11-19 21:18:55
+OSOK_ATM_Level_Entry 1.25 until 2026-11-19 21:36:20
+OSOK_ATM_Level_Entry 1.26 until 2026-11-19 21:50:32
+OSOK_ATM_Level_Entry 1.27 until 2026-11-19 22:00:55
+OSOK_ATM_Level_Entry 1.28 until 2026-11-19 22:11:08
+OSOK_ATM_Level_Entry 1.29 until 2026-11-19 22:31:03
+OSOK_ATM_Level_Entry 1.30 until 2026-11-19 22:43:16
+OSOK_ATM_Level_Entry 1.31 until 2026-11-20 05:49:43
+OSOK_ATM_Level_Entry 1.32 until 2026-11-30 15:19:00
+OSOK_ATM_Level_Entry 1.33 until 2026-12-04 05:06:10
+OSOK_ATM_Level_Entry 1.34 until 2026-12-04 07:03:15
+OSOK_ATM_Level_Entry 1.35 until 2026-12-10 06:44:13
+OSOK_ATM_Level_Entry 1.35 until now

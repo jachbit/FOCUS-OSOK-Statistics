@@ -48,6 +48,23 @@ Exits are matched on the same account and instrument. Manual Chart Trader trades
 Each fill is tagged with the strategy that placed the order (the log's `strategy '/ID' submitting order` line, matched
 to the `Enabling NinjaScript strategy NAME/ID` line), so two OSOK strategies running on the same day are kept apart.
 
+### Strategy version on each trade (2026-12-11)
+
+- **Exact:** from No SL v1.9.1, With SL v1.10.1, No SL MTP v1.0.1, With SL MTP v1.3.1 and ATM Level Entry v1.35.1 on, each
+  strategy writes one Information line to the NT8 log when it goes live: `OSOK VERSION <class>/<strategy id> v<version>`.
+  The build matches it to the trade's orders by strategy id (ATM Level Entry: that day's line), e.g. `With SL MTP v1.3.1`.
+- **Estimate, marked `?`:** older trades get the version that was in NinjaTrader at that time, from `versions.txt`.
+  `make_versions.py` (run by make_stats.bat) writes it from `NT8-OSOK\backups\<class>_NT8copy_<time>.cs`: deploy_to_nt8.bat
+  saves the copy that was in NT8 just before each deploy, so that version was in use until then. E.g. 12-10 8:30 CPI = With SL MTP v1.1?, 9:30 = v1.2?.
+
+### Trade table: sort, frozen titles, PDF / CSV (2026-12-11)
+
+- Newest first by default; click any column title to sort, click again to flip (arrow shows the column). The # column keeps the date order.
+- The table scrolls in its own box, the full window width, with the column titles frozen at the top.
+- **PDF** next to the title prints only this table (current filters and sort, page subtitle on top): `FOCUS_OSOK_Stats_TradeTable_<date>_<time>`.
+- **CSV** next to the title downloads the table as shown, with the result math: `FOCUS_OSOK_Stats_TradeTable_<date>_<time>.csv`.
+  (The CSV in the filter bar is the re-importable trade file, unchanged.)
+
 ### Trade charts (local copy only)
 
 `local\OSOK_Stats.html` has a **chart** tag on each trade: click the row for its chart (Esc closes).

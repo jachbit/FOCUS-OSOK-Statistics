@@ -134,6 +134,31 @@ ENABLE_RE = re.compile(r"Enabling NinjaScript strategy '([^'/]+)/(\d+)'")
 SUBMIT_RE = re.compile(r"NinjaScript strategy '[^'/]*/(\d+)' submitting order")
 SUBMITTED_RE = re.compile(r"Order='([0-9a-f]+)/[^']*' Name='[^']*' New state='Submitted'")
 GUID_RE = re.compile(r"Order='([0-9a-f]+)/")
+# v1.x.1+ strategies write 'OSOK VERSION <class>/<id> v<version>' to the NT8 log when they go live (exact version)
+VERSION_RE = re.compile(r"OSOK VERSION (\S+)/(\d+) v([\d.]+)")
+VERSIONS_FILE = os.path.join(HERE, "versions.txt")   # make_versions.py: version in NT8 until each deploy (estimate)
+ATM_CLASS = "OSOK_ATM_Level_Entry"
+
+
+def load_versions():
+    """{class: [(until datetime or None for 'now', version)]} from versions.txt."""
+    out = {}
+    if not os.path.exists(VERSIONS_FILE):
+        return out
+    with open(VERSIONS_FILE, encoding="utf-8") as fh:
+        for line in fh:
+            parts = line.split("#")[0].split()
+            if len(parts) >= 4 and parts[2] == "until":
+                when = None if parts[3] == "now" else datetime.strptime(parts[3] + " " + parts[4], "%Y-%m-%d %H:%M:%S")
+                out.setdefault(parts[0], []).append((when, parts[1]))
+    return out
+
+
+def estimate_version(table, cls, ts):
+    for until, ver in table.get(cls, []):
+        if until is None or ts < until:
+            return ver
+    return None
 STATE_RE = re.compile(r"Order='([0-9a-f]+)/([^']+)' Name='([^']*)' New state='([^']+)' Instrument='([^']+)' Action='[^']+' "
                       r"Limit price=([\d.]+) Stop price=([\d.]+)")
 OCO_RE = re.compile(r"Oco='([^']*)'")
@@ -201,11 +226,18 @@ def parse_logs():
     'Enabling NinjaScript strategy NAME/ID' and writes 'strategy /ID submitting order' just before that order's
     Submitted line. Fallback (older logs / no match): the strategy enabled last in that file."""
     events, inst_name, order_strat = [], {}, {}
+    inst_ver, order_ver, atm_ver = {}, {}, {}
     for path in log_files():
         strat, pending = None, []
         with open(path, encoding="utf-8", errors="replace") as fh:
             for line in fh:
                 if len(line) < 24 or not line[:4].isdigit():
+                    continue
+                m = VERSION_RE.search(line)
+                if m:
+                    inst_ver[m.group(2)] = m.group(3)
+                    if m.group(1) == ATM_CLASS:
+                        atm_ver[line[:10]] = m.group(3)
                     continue
                 m = ENABLE_RE.search(line)
                 if m:
@@ -228,6 +260,8 @@ def parse_logs():
                         when, sid = pending.pop(0)
                         if line[:19] >= when and sid in inst_name:     # same second or later
                             order_strat[m.group(1)] = inst_name[sid]
+                            if sid in inst_ver:
+                                order_ver[m.group(1)] = inst_ver[sid]
                         continue
                 m = ORDER_RE.search(line)
                 if not m:
@@ -242,8 +276,10 @@ def parse_logs():
                 ts = datetime.strptime(line[:23], "%Y-%m-%d %H:%M:%S:%f")
                 mg = GUID_RE.search(line)
                 own = order_strat.get(mg.group(1)) if mg else None
+                ver = atm_ver.get(line[:10]) if atm_entry else (order_ver.get(mg.group(1)) if mg else None)
                 events.append(dict(ts=ts, acct=acct, name=name, inst=inst, action=action, lmt=float(lmt),
-                                   stp=float(stp), qty=int(filled), px=float(px), strat=own or strat or "", atm=atm_entry))
+                                   stp=float(stp), qty=int(filled), px=float(px), strat=own or strat or "", atm=atm_entry,
+                                   ver=ver))
     events.sort(key=lambda e: e["ts"])
     return events
 
@@ -327,8 +363,21 @@ def session_for(ts):
     return hhmm, "Other times", start   # one chip / row for every other start time; the row keeps its own time
 
 
+def version_label(st, e, vtable):
+    """'With SL MTP v1.3.1' (exact, from the log) or 'With SL MTP v1.3?' (estimate from versions.txt)."""
+    base = st[1].replace(" v1.x", "")
+    if st[1].endswith("(V6)") or st[1].endswith("(V7)") or st == HISTORY_STRAT:
+        return st[1]
+    if e.get("ver"):
+        return f"{base} v{e['ver']}"
+    cls = ATM_CLASS if e.get("atm") else e.get("strat", "")
+    est = estimate_version(vtable, cls, e["ts"])
+    return f"{base} v{est}?" if est else st[1]
+
+
 def build_trades(events, news):
     trades, used = [], set()
+    vtable = load_versions()
     for i, e in enumerate(events):
         if i in used:                              # already used as the exit of an earlier trade
             continue
@@ -384,7 +433,7 @@ def build_trades(events, news):
         t = dict(date=date, dow=e["ts"].strftime("%a"), time=e["ts"].strftime("%H:%M:%S.%f")[:-3],
                  session=sess, start=hhmm, vs=round((e["ts"] - start).total_seconds(), 1),
                  news=news.get((date, hhmm)) or (news.get((date, None), "") if is_news_time(sess) else ""),
-                 strat=st[0], version=st[1], acct=e["acct"], paper=is_paper(e["acct"]), inst=e["inst"], root=root, pv=pv,
+                 strat=st[0], version=version_label(st, e, vtable), acct=e["acct"], paper=is_paper(e["acct"]), inst=e["inst"], root=root, pv=pv,
                  side="LONG" if is_long else "SHORT", qty=e["qty"], stop=e["stp"], entry=e["px"],
                  slip=round((e["px"] - e["stp"]) if is_long else (e["stp"] - e["px"]), 2),
                  exit=None, xname=None, xtime=None, tpl=None, pts=None, usd=None, secs=None, result="OPEN",
@@ -454,9 +503,13 @@ PAGE = r"""<!doctype html>
   td.math { white-space:normal; min-width:300px; }
   .scroll { overflow-x:auto; border:1px solid var(--border); }
   .scroll.tall { max-height:calc(100vh - var(--fh, 200px) - 24px); overflow:auto; scroll-margin-top:calc(var(--fh, 200px) + 12px); }
+  /* the trade table breaks out of the 1180px page column and uses the whole window width */
+  .scroll.tall { width:calc(100vw - 64px); margin-left:calc((100% - (100vw - 64px)) / 2); }
+  .scroll.tall td.math { min-width:360px; }
   .scroll.tall thead th { position:sticky; top:0; z-index:2; box-shadow:0 1px 0 var(--border); }
   th.sk { cursor:pointer; user-select:none; } th.sk:hover { color:#fff; }
   th.sk .ar { color:#fff; font-size:11px; margin-left:3px; }
+  #tradeBlock h3 .chip { margin-left:8px; vertical-align:middle; }
   .tag { display:inline-block; padding:1px 8px; font-size:12px; font-weight:bold; border-radius:3px; }
   .tag.WIN { background:#14532d; color:#bbf7d0; } .tag.LOSS { background:#7f1d1d; color:#fecaca; }
   .tag.BE, .tag.OPEN { background:var(--bg3); color:var(--white); }
@@ -504,6 +557,7 @@ PAGE = r"""<!doctype html>
     .site-header { background:#fff !important; border-bottom:1px solid #999; position:static; padding:0 0 6px; }
     .site-header h1, .header-meta { color:#002b5c !important; } .logo { color:#002b5c !important; }
     .filters, .mandate, .noprint { display:none !important; }
+    body.only-trades main.container > *:not(#tradeBlock):not(.subtitle) { display:none !important; }
     .container { padding:6px 0; max-width:none; }
     .subtitle { color:#000; font-size:10px; }
     h2, h3 { background:#f0f0f0 !important; color:#002b5c !important; border-left:4px solid #002b5c; border-bottom:1px solid #002b5c;
@@ -514,7 +568,7 @@ PAGE = r"""<!doctype html>
     .chart { background:#fff !important; border:1px solid #bbb; } .chart .axis { fill:#000 !important; } .chart .curve { stroke:#002b5c !important; }
     th { background:#f0f0f0 !important; color:#002b5c !important; } td { color:#000; border-bottom:1px solid #ddd; }
     tbody tr:nth-child(even) { background:#fafafa !important; }
-    .scroll, .scroll.tall { overflow:visible; border:none; max-height:none; } .scroll.tall thead th { position:static; } th.sk .ar { display:none; } table { font-size:7.5pt; } tr { page-break-inside:avoid; }
+    .scroll, .scroll.tall { overflow:visible; border:none; max-height:none; width:auto; margin-left:0; } .scroll.tall thead th { position:static; } th.sk .ar { display:none; } table { font-size:7.5pt; } tr { page-break-inside:avoid; }
     .tag { border:1px solid #888; background:#fff !important; color:#000 !important; }
     .empty { background:#fff !important; color:#000 !important; border:1px dashed #999 !important; padding:8px; }
     li { color:#000; }
@@ -552,10 +606,13 @@ PAGE = r"""<!doctype html>
   <div class="grid2"><div id="byStrat"></div><div id="bySide"></div></div>
   <div class="grid2"><div id="byAcct"></div><div id="byAcctName"></div></div>
   <div class="grid2"><div id="byVer"></div><div></div></div>
-  <h3>Every trade, with the math</h3>
+  <div id="tradeBlock">
+  <h3>Every trade, with the math <button class="chip act noprint" id="bTPdf" title="Print only this table as a PDF (current filters and sort)">PDF</button>
+    <button class="chip act noprint" id="bTCsv" title="Download this table as a CSV (current filters and sort, with the result math)">CSV</button></h3>
   <div class="scroll tall"><table><thead id="rowhead"><tr><th class="sk" data-k="n">#</th><th class="l sk" data-k="date">Date</th><th class="l sk" data-k="session">OSOK Time</th><th class="l sk" data-k="news">News</th><th class="sk" data-k="time">Entry fill (PT)</th>
     <th class="sk" data-k="vs">vs start</th><th class="l sk" data-k="version">Strategy</th><th class="l sk" data-k="side">Side</th><th class="sk" data-k="stop">Stop</th><th class="sk" data-k="entry">Fill</th><th class="sk" data-k="slip">Slip</th><th class="sk" data-k="exit">Exit</th>
     <th class="l sk" data-k="pts">Result math</th><th class="sk" data-k="usd">Result</th><th class="l sk" data-k="acct">Account</th></tr></thead><tbody id="rows"></tbody></table></div>
+  </div>
   <h2>Read this before trusting the numbers</h2>
   <ul id="caveats"></ul>
 </main>
@@ -732,15 +789,26 @@ function drawSortHead() {
     th.onclick = () => { SORT = SORT.k === th.dataset.k ? { k: SORT.k, dir: -SORT.dir } : { k: th.dataset.k, dir: th.dataset.k === "date" || th.dataset.k === "n" ? -1 : 1 }; render(); };
   });
 }
+function rowMath(t) {
+  if (t.result === "OPEN") return "still open (no exit fill found yet)";
+  const [a, b] = t.side === "LONG" ? [t.exit, t.entry] : [t.entry, t.exit];
+  let math = t.legs ? legMath(t) : `${num(a)} - ${num(b)} = ${num(t.pts)} pts x $${num(t.pv)} x ${t.qty} = ${money(t.usd)} (${t.xname})`;
+  if (t.tpl && Math.abs(t.exit - t.tpl) > 1e-9) math += ` - TP limit ${num(t.tpl)}, filled better`;
+  return math;
+}
+// CSV of the trade table exactly as shown: current filters + sort, displayed columns, the result math
+function tableCsv(ts) {
+  const head = ["#", "Date", "Day", "OSOK Time", "News", "Entry fill (PT)", "vs start (s)", "Strategy", "Side", "Qty", "Stop", "Fill",
+                "Slip", "Exit", "Points", "P/L $", "Result", "Result math", "Account"];
+  const r2 = v => v == null ? "" : Math.round(v * 100) / 100;
+  const body = sortRows(ts).map(t => [t._n, t.date, t.dow, t.session, t.news, t.time, t.vs, t.version, t.side, t.qty, r2(t.stop), r2(t.entry),
+                r2(t.slip), r2(t.exit), r2(t.pts), r2(t.usd), t.result, rowMath(t), t.acct].map(csvCell).join(","));
+  return [head.join(",")].concat(body).join("\r\n");
+}
 function rows(ts) {
   if (!ts.length) return `<tr><td colspan="15" class="l">No trades for these filters.</td></tr>`;
   return sortRows(ts).map(t => { const i = t._n - 1;
-    let math = "still open (no exit fill found yet)";
-    if (t.result !== "OPEN") {
-      const [a, b] = t.side === "LONG" ? [t.exit, t.entry] : [t.entry, t.exit];
-      math = t.legs ? legMath(t) : `${num(a)} - ${num(b)} = ${num(t.pts)} pts x $${num(t.pv)} x ${t.qty} = ${money(t.usd)} (${t.xname})`;
-      if (t.tpl && Math.abs(t.exit - t.tpl) > 1e-9) math += ` - TP limit ${num(t.tpl)}, filled better`;
-    }
+    const math = rowMath(t);
     const ch = t.ch && window.LightweightCharts;
     return `<tr${ch ? ` class="hasch" data-i="${i}" title="Click for the chart"` : ""}><td>${i+1}</td><td class="l">${t.date} ${t.dow}</td><td class="l">${esc(t.session)}</td><td class="l">${t.news ? `<span class="tag news">${esc(t.news)}</span>` : ""}</td>
       <td>${t.time}</td><td class="${t.vs < 0 ? "warn" : ""}">${(t.vs > 0 ? "+" : "") + t.vs.toFixed(1)} s</td><td class="l">${esc(t.version)}</td><td class="l">${t.side}</td>
@@ -760,6 +828,7 @@ function caveats(ts, s) {
   if (ts.some(t => t.strat === "OSOK history")) items.push(`<b>OSOK history</b> = BuyStop / SellStop trades from NinjaTrader's own database, before the first day in the log folder. The database does not record which OSOK strategy (No SL / With SL, old or new version) placed them, so they have their own chip; the trades from the log files keep their exact strategy.`);
   if (ts.some(t => /MTP$/.test(t.strat))) items.push(`<b>MTP (Multi TP)</b> = OSOK_AutoStopOrder_OCO_NoSL_MTP / _WithSL_MTP: the contracts are split over TP1-3, each with its own SL (With SL MTP), and the stops can move to breakeven after a TP. The row shows every leg: its exit price, its points x contracts, then the total.`);
   if (ts.some(t => t.strat === "ATM Entry")) items.push(`<b>ATM Entry</b> = trades from the OSOK ATM Level Entry window in BRACKET mode (Timer, Pick, typed level or MKT). Its LONG / SHORT single entries and manual Chart Trader trades are not counted: they are not OSOK straddles. A trade closed in parts (TP1-3 / SL1-3 / FLATTEN) shows the average exit price of all its contracts.`);
+  if (ts.some(t => /\?$/.test(t.version))) items.push(`<b>Versions with a '?'</b> are estimates: the version that was in NinjaTrader at that time, from the deploy copies (versions.txt). A trade right after a deploy, before NT8 recompiled, or on a restored known-good copy may have run another one. Strategies from No SL v1.9.1 / With SL v1.10.1 / No SL MTP v1.0.1 / With SL MTP v1.3.1 / ATM v1.35.1 on write their version into the NT8 log, so their trades show it exactly, without a '?'.`);
   items.push(`<b>Gross, before commissions</b>, at the instrument's $ per point (MNQ $2).`);
   items.push(`<b>Sample size:</b> ${s.n} trade(s) over ${s.days} session(s) for these filters - a start, not proof.`);
   items.push(`<b>News tags</b> come from news_events.txt (one line per release, e.g. 2026-12-10 CPI) and mark that date's trades at the OSOK times with News in their name (osok_times.txt). Add each release as it happens.`);
@@ -846,6 +915,16 @@ function wireTools() {
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
   };
   document.getElementById("bImp").onclick = () => document.getElementById("fImp").click();
+  document.getElementById("bTPdf").onclick = () => {
+    const old = document.title; document.title = "FOCUS_OSOK_Stats_TradeTable_" + stamp();
+    document.body.classList.add("only-trades"); window.print();
+    setTimeout(() => { document.title = old; document.body.classList.remove("only-trades"); }, 1000);
+  };
+  document.getElementById("bTCsv").onclick = () => {
+    const blob = new Blob(["\uFEFF" + tableCsv(pick())], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "FOCUS_OSOK_Stats_TradeTable_" + stamp() + ".csv";
+    document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  };
   document.getElementById("fImp").onchange = e => {
     const f = e.target.files[0]; if (!f) return;
     const rd = new FileReader();
